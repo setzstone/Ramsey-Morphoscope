@@ -1,0 +1,117 @@
+# Morphoscope: one config for each result
+
+Built on setz's morphoscope method. A medium of two-color parts with conflicting pulls is moved by a single loop and steered with dials until no rule is broken. The 888 and 710 points come from one program, `morphoscope`, and were found with earlier versions of it. The 740 points took two more steps after the same loop, in `bloom-mend/`. Each config replays to the same coloring in the same number of flips.
+
+| Config | Result | Rules | Start | Flips to the answer |
+| --- | --- | --- | --- | --- |
+| `configs/740-points.txt` | R(6,6;4) ≥ 741 | no six points all one color | 983008 | 474,465, then 1,765,165 steps of Mend |
+| `configs/710-points.txt` | R(6,6;4) ≥ 711 | no six points all one color | 70014 | 5,160,270 |
+| `configs/888-points.txt` | R(5,7;4) ≥ 889 | no five points all A, no seven points all B | 68037 | 2,745,014 |
+
+## Replay the results
+
+    sh replay.sh 740
+    sh replay.sh 888
+    sh replay.sh 710
+
+Each compiles the programs if needed, replays the run from its config and compares the coloring with the answer file one folder up. Each ends with `SAME ANSWER`. The first takes about half an hour and the other two one to three minutes on a recent processor. Needs Linux and gcc or clang on a 64-bit Intel or AMD processor. The 888 needs AVX-512 VBMI2, described under "Two mediums, one loop".
+
+## Use it
+
+    sh build.sh
+
+    ./morphoscope replay configs/710-points.txt
+    ./morphoscope hunt   configs/710-points.txt 40
+    ./morphoscope race   configs/comparison-642-points.txt 4 32
+
+- **replay** runs the config's first setting from its start. If no rule is left broken, the coloring is written to `answer_<rules>_<points>.txt`. The same config always replays to the same end.
+- **hunt** runs the same setting on one new start after another, on every core, for the given number of minutes or until one start lands. Two more numbers set the cores and the seconds given to each start (120 unless set). Each hunt adds a line to `hunts.csv`.
+- **race** runs every setting in the config on the same starts with the same number of flips, here 4 million flips a start on 32 starts, and lists them best first. Solves count first, then how often a setting comes within one or two broken rules. Every run gets a line in `race.csv`. The limit is in flips and not in seconds, so the counts do not depend on the speed of the computer. The comparison in the write-up takes about half an hour on 4 cores.
+
+## A config
+
+A config is a coordinate written out. Lines that begin with `#` are notes.
+
+    rules 6 6
+    puzzle 709
+    start 70014
+    strongest recoil 1.25 12 .04 .04 10000 0 1 0
+
+- `rules` sets the puzzle: `6 6` or `5 7`.
+- `puzzle` is a prime. The puzzle has one more point than that.
+- `start` is the numbered start. A hunt or a race counts up from it.
+- Every other line is a setting: a name, a kind and its dials. A race runs all the settings in the file. A replay or a hunt runs the first.
+
+## The morphoscope and its dials
+
+The loop is one morphoscope, `recoil`. The part with the most pull on it flips and is then harder to flip for a while. A part that flips against its pull stays harder to flip for longer. Every rule that is broken gets heavier, and that weight fades. No random numbers are used while it runs.
+
+| # | Dial | 710 points | 888 points |
+| --- | --- | --- | --- |
+| 1 | tire | 1.25 | 0.8 |
+| 2 | tire half-life, in flips | 12 | 6 |
+| 3 | pressure on A rules | 0.04 | 0.015 |
+| 4 | pressure on B rules | 0.04 | 0.013 |
+| 5 | pressure half-life, in flips (0 = never fades) | 10000 | 30000 |
+| 6 | recoil: share of the opposing pull added to the tire | 0 | 1 |
+| 7 | weight of a B rule (an A rule weighs 1) | 1 | 0.75 |
+| 8 | extra tire for a part that turns A | 0 | 0 |
+
+The 710-point answer was found by the kind then called `strongest`. It is this same loop with the recoil dial at 0, so it is now a setting and not a kind of its own.
+
+`anneal` and `probsat` are not morphoscopes. They are two standard random searches, kept for comparison in a race.
+
+- `anneal`: simulated annealing. Dials: temperature when a cooling begins, temperature when it ends, sweeps per cooling, weight of a B rule.
+- `probsat`: takes one broken rule at random, then flips one of its parts at random, with odds that fall with the number of rules that flip would break. Dials: a number added to that count, and the power the odds fall by. It runs with `rules 6 6` only, where every rule is listed.
+
+## Two mediums, one loop
+
+`recoil.h` has the loop, written once. Each medium file includes it.
+
+- `medium_6_6.c`: every set of six points is one rule, listed at the start (about 16 seconds near 700 points). Both colors share the rules, so dials 3 and 4 have to be equal and dial 7 has to be 1.
+- `medium_5_7.c`: the rules of five are listed. The rules of seven, about 121 million before repeats are merged, are found as the run goes. A part that is alone in a rule of five is set to B at the start and stays B. It needs a processor with AVX-512 VBMI2 (Intel Ice Lake or newer, AMD Zen 4 or newer). On another processor the program builds without this medium, and everything with `rules 6 6` still runs.
+
+The two mediums keep their sums in different precision, single for 6 6 and double for 5 7, as the two earlier versions did. With both kept, each result replays to the flip.
+
+## The 740 points: Bloom, then Mend
+
+`configs/740-points.txt` is read by `replay.sh`, not by `morphoscope`. The two programs are in `bloom-mend/`. Neither uses random numbers while it runs.
+
+- **Bloom** runs `recoil` with dials .8, 12, .04, 10000 and 1 on the puzzle with full symmetry. In `bloom 9 40 3`, the 9 says to carry the coloring over whenever 9 rules or fewer are broken, and the 40 says to run the loop for up to 40 flips on the puzzle with less symmetry. Colorings that come down to 3 broken rules or fewer are written to `near-misses.txt`.
+- **Mend** starts from one of those. The numbers after `mend` are, in order:
+
+| Number | Meaning |
+| --- | --- |
+| 474465 | The flip at which the near miss was met |
+| 11,62,124 | Three parts of the near miss that change color before Mend begins. A `-` means none |
+| 2 | Rest: added to the cost of a piece each time it flips |
+| 1 and 2 | The half-life of that rest: 1 times the number of broken sets, plus 2 steps |
+| 12 | How many broken sets are worked out again at each step, at most |
+| .001 | Pressure: how much more a set counts for each step it stays broken |
+| 20000 1.2 .5 | The cycle: the rest is multiplied by a factor that falls from 1.2 to .5 over 20,000 steps and then starts over |
+| 1763696:8 | From this step on, the 2 in the half-life becomes 8 |
+
+To hunt at 740 points or another prime plus one:
+
+    cd bloom-mend && sh build.sh
+    ./build 739 pgl && ./build 739
+    ./bloom 739 2400 1 1000000 9 40 4 100000 6
+    ./mend 739 near-misses.txt <start> <flip> - 900 2 .5 1 5 0 0 1 1
+    ./mend 739 near-misses.txt <start> <flip> - 2000000 2 1 2 12 .001 20000 1.2 .5
+
+`<start>` and `<flip>` are the second and third numbers of a line in `near-misses.txt`. Most near misses are not mended. The first `mend` line is a short test: at 740 points the good ones were down to about 100 broken sets after 900 steps. The second is the long run for those.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `morphoscope.c` | Reads a config and runs a replay, a hunt or a race |
+| `recoil.h` | The morphoscope: one loop. Also the two standard random searches |
+| `medium.h` | What every medium shares |
+| `medium_6_6.c`, `medium_5_7.c` | The two mediums |
+| `configs/740-points.txt`, `configs/888-points.txt`, `configs/710-points.txt` | The three results |
+| `bloom-mend/` | The two programs for the 740 points: `build.c` lists the rules, `bloom.c` and `mend.c` do the rest |
+| `configs/comparison-642-points.txt` | A race: the morphoscope whole, with one force taken away at a time, and the standard random searches |
+| `comparison-642-points.csv` | The outcome of that race: every run with its start, its flips and whether it solved |
+| `build.sh` | Compiles the program |
+| `replay.sh` | Replays one result and compares it with its answer file |

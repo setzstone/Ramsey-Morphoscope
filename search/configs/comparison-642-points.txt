@@ -1,0 +1,17 @@
+# The comparison at 642 points: the morphoscope whole, the morphoscope with one force taken away at a time, and two standard random searches.
+# Every setting gets the same starts and the same number of flips.
+#   ./morphoscope race configs/comparison-642-points.txt 4 32        at most 4 million flips a start, 32 starts, counting up from the start below
+rules 6 6
+puzzle 641
+start 300000
+# recoil dials: tire, tire half-life, pressure on A rules, pressure on B rules, pressure half-life, recoil, weight of a B rule, extra tire for a part that turns A
+strongest             recoil 1.25 12 .04 .04 10000 0 1 0
+no-tire               recoil 0    12 .04 .04 10000 0 1 0
+pressure-never-fades  recoil 1.25 12 .04 .04 0     0 1 0
+no-pressure           recoil 1.25 12 0   0   10000 0 1 0
+# anneal dials: temperature when a cooling begins, temperature when it ends, sweeps per cooling, weight of a B rule
+annealing-.4          anneal .4 .4 1000 1
+annealing-.5          anneal .5 .5 1000 1
+# probsat dials: number added to the rules a flip would break, power the odds fall by
+probsat-5.5           probsat .9 5.5
+probsat-6             probsat .9 6

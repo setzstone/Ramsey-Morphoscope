@@ -1,0 +1,7 @@
+# 888 points, colored so that no five points are all color A and no seven points are all color B: R(5,7;4) >= 889.
+# Found December 28, 2026.
+rules 5 7
+puzzle 887
+start 68037
+# dials: tire, tire half-life, pressure on A rules, pressure on B rules, pressure half-life, recoil, weight of a B rule, extra tire for a part that turns A
+gentle recoil .8 6 .015 .013 30000 1 .75 0

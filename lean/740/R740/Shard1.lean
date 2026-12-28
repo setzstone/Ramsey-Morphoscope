@@ -1,0 +1,11 @@
+module
+
+public import R740.Defs
+
+@[expose] public section
+
+namespace R740
+theorem classes_1 : allB 1 (fun k => both (k + 1)) = true := by decide +kernel
+end R740
+
+end
