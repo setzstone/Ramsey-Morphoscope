@@ -162,7 +162,18 @@ All three colorings come from the same loop. The 740 points needed two more step
 
 Each class of cross-ratios is one part of the medium, and its color is the state of that part. Each essentially different set of points gives one rule: the parts that color its groups may not all have the forbidden color. A rule is broken when they do.
 
-Repeats are merged, and rules that a shorter one already covers are dropped. That leaves 387,660 rules at 710 points and 455,576 at 740. At 888 points there are 6,627 rules for sets of five, which are listed, and about 121 million for sets of seven before repeats are merged, which are not. Only the ones that are broken or one part away from breaking are tracked.
+Repeats are merged. When every part of a shorter rule is also in a longer one, the shorter rule covers the longer one, and keeping the shorter one is enough. The code drops most covered rules, but not all of them. It only looks at covering rules up to a set length, so some covered rules stay in the lists.
+
+| List | Longest covering rule the code looks at | Rules in the list | With every covered rule dropped |
+| --- | --- | --- | --- |
+| 740 points | 8 parts | 455,576 | 449,417 |
+| 740 points, second puzzle in Bloom (below) | 8 parts | 898,928 | 892,301 |
+| 710 points | 9 parts | 387,660 | 387,656 |
+| 888 points, sets of five | 3 parts | 6,627 | 6,627 |
+
+A covered rule forbids nothing new, so the extra ones can't let a wrong coloring through. The checkers and the Lean proofs work from the points and never read these lists. The extra rules do add to the pulls during a search, so a replay needs the same lists. With every covered rule dropped, the start that solved 710 points in 5,160,270 flips had not solved it after 19 million.
+
+At 888 points there are also about 121 million rules for sets of seven before repeats are merged. They are not listed, and covered ones are not dropped. Only the ones that are broken or one part away from breaking are tracked.
 
 At every step one part flips, the one with the largest pull. The pull on a part is
 

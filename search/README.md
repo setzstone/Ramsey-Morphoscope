@@ -68,8 +68,8 @@ The 710-point answer was found by the kind then called `strongest`. It is this s
 
 `recoil.h` has the loop, written once. Each medium file includes it.
 
-- `medium_6_6.c`: every set of six points is one rule, listed at the start (about 16 seconds near 700 points). Both colors share the rules, so dials 3 and 4 have to be equal and dial 7 has to be 1.
-- `medium_5_7.c`: the rules of five are listed. The rules of seven, about 121 million before repeats are merged, are found as the run goes. A part that is alone in a rule of five is set to B at the start and stays B. It needs a processor with AVX-512 VBMI2 (Intel Ice Lake or newer, AMD Zen 4 or newer). On another processor the program builds without this medium, and everything with `rules 6 6` still runs.
+- `medium_6_6.c`: every set of six points is one rule, listed at the start (about 16 seconds near 700 points). A rule that contains a shorter rule of 9 parts or fewer is dropped. `bloom-mend/build.c` does the same with 8 parts or fewer. Some covered rules stay in the lists, and a replay needs them there. Both colors share the rules, so dials 3 and 4 have to be equal and dial 7 has to be 1.
+- `medium_5_7.c`: the rules of five are listed, and one that contains a shorter rule of 3 parts or fewer is dropped, which leaves no covered rule at 888 points. The rules of seven, about 121 million before repeats are merged, are found as the run goes. A part that is alone in a rule of five is set to B at the start and stays B. It needs a processor with AVX-512 VBMI2 (Intel Ice Lake or newer, AMD Zen 4 or newer). On another processor the program builds without this medium, and everything with `rules 6 6` still runs.
 
 The two mediums keep their sums in different precision, single for 6 6 and double for 5 7, as the two earlier versions did. With both kept, each result replays to the flip.
 

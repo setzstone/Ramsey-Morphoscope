@@ -45,7 +45,8 @@ static u64*list_rules(int q,int*parts,long*rules,int**part_of){if(q<5){fprintf(s
       u64 k=(M[0]*0x9E3779B97F4A7C15ULL)^(M[1]*0xC2B2AE3D27D4EB4FULL)^(M[2]*0x165667B19E3779F9ULL);k^=k>>29;k*=0xBF58476D1CE4E5B9ULL;k^=k>>32;long i=k&(HS-1);
       while(1){u64*s=h+3*i;if(!(s[0]|s[1]|s[2])){s[0]=M[0];s[1]=M[1];s[2]=M[2];m++;break;}if(s[0]==M[0]&&s[1]==M[1]&&s[2]==M[2])break;i=(i+1)&(HS-1);}
       if(m>HS*0.7){fprintf(stderr,"too many rules\n");exit(1);}}}}
-  // sort by size, then drop any rule that contains a smaller one, since keeping the smaller one keeps both
+  // sort by size, then drop any rule that contains a smaller one of 9 parts or fewer, since keeping the smaller one keeps both. A few rules that
+  // contain a smaller one of 10 parts or more stay in. They forbid nothing new, but a replay needs the same list
   u64*R=malloc(24*m);long k=0,cnt[16]={0};
   for(int s=1;s<=15;s++)for(long i=0;i<HS;i++){u64*t=h+3*i;if((t[0]|t[1]|t[2])&&ones(t)==s){memcpy(R+3*k,t,24);k++;cnt[s]++;}}
   long small=0,kept=0;for(int s=1;s<=9;s++)small+=cnt[s];char*dead=calloc(m,1);
