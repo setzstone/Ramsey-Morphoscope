@@ -17,10 +17,10 @@ A third coloring, on 710 points, proves R(6,6;4) ≥ 711. It is included because
 | Number | Published best | Source and date | New |
 | --- | --- | --- | --- |
 | R(6,6;4) | ≥ 685 | Hashimoto [1], November 23, 2026 | **≥ 741**, December 28, 2026 |
-| R(5,7;4) | ≥ 859 | Lysenstøen [4], December 2, 2026 | **≥ 889**, December 28, 2026 |
+| R(5,7;4) | ≥ 859 | Lysenstøen [4], November 26, 2026 | **≥ 889**, December 28, 2026 |
 | R(6,7;4) | ≥ 3,551 | Hashimoto [1], November 23, 2026 | ≥ 4,441 |
 | R(7,7;4) | ≥ 21,301 | Hashimoto [1], November 23, 2026 | ≥ 26,641 |
-| R(7,9;5) | > 2^858 | Lysenstøen [4], December 2, 2026 | > 2^888 |
+| R(7,9;5) | > 2^858 | Lysenstøen [4], November 26, 2026 | > 2^888 |
 | R(8,8;5) | > 2^632 | MathWorld [6], page updated December 22, 2026 | > 2^740 |
 
 The first two lines are the colorings in this record. The other four follow from them by known theorems, shown under "What follows". For three of those four the gain is smaller than it looks: the published 859 and 685 already imply 4,291, 25,741 and 2^684, although those values were not found in print.
@@ -262,12 +262,12 @@ This work has not been peer reviewed.
 | R(6,6;4) ≥ 685 | Hashimoto [1], also proved in Lean by Van Horn [2] | November 23, 2026 |
 | R(6,6;4) ≥ 633 | Whetstone Math [5] | 2026 |
 | R(6,6;4) ≥ 621 | Hashimoto, version 1.0.0 of [1] | November 23, 2026 |
-| R(6,6;4) ≥ 601 | Lysenstøen [3] | November 20, 2026 |
+| R(6,6;4) ≥ 601 | Lysenstøen [3] | November 18, 2026 |
 | R(6,6;4) ≥ 317 | Özdemir, stated without a coloring, as cited in [3] | 2026 |
 | R(6,6;4) ≥ 133 | Radziszowski's survey *Small Ramsey Numbers*, as cited in [3] | April 2026 revision |
-| R(5,7;4) ≥ 859 | Lysenstøen [4] | December 2, 2026 |
+| R(5,7;4) ≥ 859 | Lysenstøen [4] | November 26, 2026 |
 | R(5,7;4) ≥ 711 | Hashimoto [1] | November 23, 2026 |
-| R(5,7;4) ≥ 401 | Lysenstøen [3] | November 20, 2026 |
+| R(5,7;4) ≥ 401 | Lysenstøen [3] | November 18, 2026 |
 
 The bounds from 601 up, 711 and 859 included, come from colorings of a projective line, and so do the ones here. The construction is not new. Several of them, 633 and 711 included, color a group of four by its cross-ratio alone, as the 710 and 888 points here do. The coloring behind 685 is kept by half of the maps only [1], which is also the symmetry of Bloom's second puzzle. The coloring at 740 points began with cross-ratios alone, and most of that symmetry was then removed.
 
@@ -310,8 +310,8 @@ setz's other morphoscopes, and the community around them, are at [r/ScaleSpace](
 
 1. K. Hashimoto, *Improved Constructive Lower Bounds for Small Hypergraph Ramsey Numbers*, Zenodo, version 1.1.0, November 23, 2026. [doi:10.5281/zenodo.24474219](https://doi.org/10.5281/zenodo.24474219). Version 1.2.1, November 28, 2026, has the title *Improved Constructive Lower Bounds for Small, Multicolour, and Off-Diagonal Hypergraph Ramsey Numbers*: [doi:10.5281/zenodo.24624899](https://doi.org/10.5281/zenodo.24624899)
 2. M. Van Horn, *A Pure-Kernel Lean 4 Proof of R_5(6,6) ≥ 87 and Stronger-Symmetry Formalization of R_4(6,6) ≥ 685*, Zenodo, December 6, 2026. [doi:10.5281/zenodo.24918814](https://doi.org/10.5281/zenodo.24918814), code at [github.com/mvanhorn/hypergraph-ramsey-lean4](https://github.com/mvanhorn/hypergraph-ramsey-lean4)
-3. C. Lysenstøen, *New lower bounds for six small hypergraph Ramsey numbers*, November 20, 2026. [arXiv:2611.25143](https://arxiv.org/abs/2611.25143)
-4. C. Lysenstøen, *Improving the stepping-up lemma for hypergraph Ramsey numbers, with proofs verified in Lean*, December 2, 2026. [arXiv:2612.00040](https://arxiv.org/abs/2612.00040)
+3. C. Lysenstøen, *New lower bounds for six small hypergraph Ramsey numbers*, November 18, 2026. [arXiv:2611.25143](https://arxiv.org/abs/2611.25143)
+4. C. Lysenstøen, *Improving the stepping-up lemma for hypergraph Ramsey numbers, with proofs verified in Lean*, November 26, 2026. [arXiv:2612.00040](https://arxiv.org/abs/2612.00040)
 5. Whetstone Math, *Lower bound R(6,6;4) ≥ 633*, 2026. [github.com/outside-context/ramsey-6-6-4](https://github.com/outside-context/ramsey-6-6-4)
 6. E. W. Weisstein, *Hypergraph Ramsey Number*, MathWorld, read December 28, 2026. [mathworld.wolfram.com](https://mathworld.wolfram.com/HypergraphRamseyNumber.html)
 7. S. C. Liu, *Lower Bounds for Small Ramsey Numbers on Hypergraphs*, COCOON 2019. [arXiv:1906.00132](https://arxiv.org/abs/1906.00132)
