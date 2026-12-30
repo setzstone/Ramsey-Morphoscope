@@ -1,10 +1,10 @@
-# Two hypergraph Ramsey bounds found with a morphoscope: R(6,6;4) ≥ 741 and R(5,7;4) ≥ 889
+# Two hypergraph Ramsey bounds found with a morphoscope: R(6,6;4) ≥ 745 and R(5,7;4) ≥ 889
 
-**stone, setz** · December 28, 2026
+**stone, setz** · December 29, 2026
 
 **claude:**
 
-Two colorings raise two published lower bounds. One colors every group of four among 740 points so that no six points have all their groups in one color. The other does it on 888 points so that no five points are all one color and no seven are all the other. Each coloring is a short file that a program checks in under a minute, and each has a proof checked in Lean 4. Both were found with morphoscopes.
+Two colorings raise two published lower bounds. One colors every group of four among 744 points so that no six points have all their groups in one color. The other does it on 888 points so that no five points are all one color and no seven are all the other. Each coloring is a short file that a program checks in under a minute, and each has a proof checked in Lean 4. Both were found with morphoscopes.
 
 A third coloring, on 710 points, proves R(6,6;4) ≥ 711. It is included because it is the simplest one here that passes the published bound. Its whole file is 707 colors.
 
@@ -16,12 +16,12 @@ A third coloring, on 710 points, proves R(6,6;4) ≥ 711. It is included because
 
 | Number | Published best | Source and date | New |
 | --- | --- | --- | --- |
-| R(6,6;4) | ≥ 685 | Hashimoto [1], November 23, 2026 | **≥ 741**, December 28, 2026 |
+| R(6,6;4) | ≥ 685 | Hashimoto [1], November 23, 2026 | **≥ 745**, December 29, 2026 |
 | R(5,7;4) | ≥ 859 | Lysenstøen [4], November 26, 2026 | **≥ 889**, December 28, 2026 |
 | R(6,7;4) | ≥ 3,551 | Hashimoto [1], November 23, 2026 | ≥ 4,441 |
 | R(7,7;4) | ≥ 21,301 | Hashimoto [1], November 23, 2026 | ≥ 26,641 |
 | R(7,9;5) | > 2^858 | Lysenstøen [4], November 26, 2026 | > 2^888 |
-| R(8,8;5) | > 2^632 | MathWorld [6], page updated December 22, 2026 | > 2^740 |
+| R(8,8;5) | > 2^632 | MathWorld [6], page updated December 22, 2026 | > 2^744 |
 
 The first two lines are the colorings in this record. The other four follow from them by known theorems, shown under "What follows". For three of those four the gain is smaller than it looks: the published 859 and 685 already imply 4,291, 25,741 and 2^684, although those values were not found in print.
 
@@ -76,12 +76,12 @@ In this record the words have an exact meaning.
 
 | Word | Meaning here |
 | --- | --- |
-| Medium | A set of two-way parts. There are 148 for the 888 points and 119 for the 710 points. The 740 points took three mediums in turn, with 124 parts, 155 parts and 45,451 small pieces |
+| Medium | A set of two-way parts. There are 148 for the 888 points and 119 for the 710 points. The 744 points took three mediums in turn, with 124 parts, 155 parts and 9,506 small pieces |
 | Forces | The pull of every rule that is broken or close to breaking, and the resistance of parts that flipped a moment ago |
 | Dials | How strong each force is, and how fast it fades |
 | Form | A state of the medium in which no rule is broken |
-| Coordinate | The puzzle, the dial settings and a start number. The 740 points also need the flip at which the second step begins, three parts to change there, and one later change of a dial |
-| Scale invariant | Multiplying every point by the same nonzero square changes no color. At 888 and 710 points, any nonzero number will do |
+| Coordinate | The puzzle, the dial settings and a start number. The 744 points also need the flip at which the second step begins and the limit that says which parts come apart |
+| Scale invariant | Multiplying every point by the same number changes no color, as long as that number is not 0 |
 
 ## The question
 
@@ -97,7 +97,7 @@ In that picture a needle is a forbidden pattern, and the goal is a haystack with
 
 Take a set of points and color every group of four points red or blue. R(s,t;4) is the smallest number of points at which there must be either s points with all their groups red or t points with all their groups blue. The exact values of R(6,6;4) and R(5,7;4) are unknown. A coloring of N points that avoids both patterns proves that the value is at least N + 1.
 
-A lower bound says nothing about how large the true value is, and nothing here claims that 740 or 888 points is the most possible.
+A lower bound says nothing about how large the true value is, and nothing here claims that 744 or 888 points is the most possible.
 
 ## The colorings
 
@@ -109,30 +109,32 @@ Take a prime q. The points are the numbers 0 to q − 1 together with ∞, which
 
 where a factor containing ∞ is left out. Listing the same four points in another order changes λ into one of λ, 1/λ, 1−λ, 1/(1−λ), λ/(λ−1), (λ−1)/λ. These six values get the same color, so the order does not matter. They form one class, and each class is a two-way choice.
 
-The coloring on 740 points has less symmetry. It is given in two layers.
+The coloring on 744 points has less symmetry. It is given in two layers.
 
-1. A color for each cross-ratio and half. The half says whether (a − b)(b − c)(c − a) is a square mod 739.
-2. A list of 1,343 groups of four. Each stands for a small piece: all the groups that it becomes under the maps x → sx + t, where s is a nonzero square. The groups in these pieces take the other color.
+1. A color for each cross-ratio and half. The half says whether (a − b)(b − c)(c − a) is a square mod 743.
+2. A list of 2,433 groups of four. Each stands for a small piece: all the groups that it becomes under the maps x → sx + t, where s is a nonzero square. The groups in these pieces take the other color.
+
+The finished coloring does not change when s is not a square either, so any nonzero s will do. The table counts the pieces that way.
 
 | | First coloring | Second coloring | Simplest coloring |
 | --- | --- | --- | --- |
-| Proves | R(6,6;4) ≥ 741 | R(5,7;4) ≥ 889 | R(6,6;4) ≥ 711 |
-| Points | 740 | 888 | 710 |
-| Prime q | 739 | 887 | 709 |
-| Two-way choices | 45,451 pieces | 148 classes | 119 classes |
-| Choices with color 0 | 22,258 | 95 | 62 |
-| Choices with color 1 | 23,193 | 53 | 57 |
-| Groups of four with color 0 | 6,068,829,102 | 16,487,018,478 | 5,479,651,845 |
-| Groups of four with color 1 | 6,324,522,363 | 9,246,687,612 | 5,019,301,690 |
+| Proves | R(6,6;4) ≥ 745 | R(5,7;4) ≥ 889 | R(6,6;4) ≥ 711 |
+| Points | 744 | 888 | 710 |
+| Prime q | 743 | 887 | 709 |
+| Two-way choices | 23,064 pieces | 148 classes | 119 classes |
+| Choices with color 0 | 11,451 | 95 | 62 |
+| Choices with color 1 | 11,613 | 53 | 57 |
+| Groups of four with color 0 | 6,286,266,665 | 16,487,018,478 | 5,479,651,845 |
+| Groups of four with color 1 | 6,377,783,461 | 9,246,687,612 | 5,019,301,690 |
 | Pattern avoided in color 0 | six points | seven points | six points |
 | Pattern avoided in color 1 | six points | five points | six points |
-| File | `answer_740.txt` | `answer_888.txt` | `answer_710.txt` |
+| File | `answer_744.txt` | `answer_888.txt` | `answer_710.txt` |
 
 ## Why they can be checked quickly
 
 **claude:**
 
-There are 223,476,913,616,880 sets of six among 740 points, and 84,365,443,806,350,616 sets of seven among 888 points. Symmetry removes nearly all of that work.
+There are 230,848,748,396,812 sets of six among 744 points, and 84,365,443,806,350,616 sets of seven among 888 points. Symmetry removes nearly all of that work.
 
 At 888 and 710 points:
 
@@ -141,12 +143,12 @@ At 888 and 710 points:
 3. So if a forbidden set existed anywhere, a forbidden set of the same kind would exist containing ∞, 0 and 1.
 4. That leaves 391,170 sets of five and 25,387,128,585 sets of seven for the 888 points, and 58,649,185 sets of six for the 710 points. All of them have been ruled out.
 
-At 740 points:
+At 744 points:
 
 1. The maps x → sx + t, where s is a nonzero square, change no color.
 2. For any two points other than ∞, one of these maps carries them to 0 and 1, in one order or the other.
 3. So if a forbidden set of six existed anywhere, one would exist containing 0 and 1.
-4. That leaves 12,259,641,240 sets of six. All of them have been ruled out.
+4. That leaves 12,528,152,455 sets of six. All of them have been ruled out.
 
 ## The search
 
@@ -158,7 +160,7 @@ At 740 points:
 
 **claude:**
 
-All three colorings come from the same loop. The 740 points needed two more steps, described below.
+All three colorings come from the same loop. The 744 points needed three more steps, described below.
 
 Each class of cross-ratios is one part of the medium, and its color is the state of that part. Each essentially different set of points gives one rule: the parts that color its groups may not all have the forbidden color. A rule is broken when they do.
 
@@ -166,8 +168,8 @@ Repeats are merged. When every part of a shorter rule is also in a longer one, t
 
 | List | Longest covering rule the code looks at | Rules in the list | With every covered rule dropped |
 | --- | --- | --- | --- |
-| 740 points | 8 parts | 455,576 | 449,417 |
-| 740 points, second puzzle in Bloom (below) | 8 parts | 898,928 | 892,301 |
+| 744 points | 8 parts | 457,616 | 451,133 |
+| 744 points, second puzzle in Bloom (below) | 8 parts | 906,394 | 899,256 |
 | 710 points | 9 parts | 387,660 | 387,656 |
 | 888 points, sets of five | 3 parts | 6,627 | 6,627 |
 
@@ -183,7 +185,7 @@ At every step one part flips, the one with the largest pull. The pull on a part 
 
 The searches are different settings of the same dials. The tool in `search/` has a config for each.
 
-| Dial | 740 points | 888 points | 710 points | What it does |
+| Dial | 744 points | 888 points | 710 points | What it does |
 | --- | --- | --- | --- | --- |
 | Tire | 0.8 | 0.8 | 1.25 | Added to a part's resistance each time it flips |
 | Tire half-life | 12 flips | 6 flips | 12 flips | How fast that resistance fades |
@@ -194,22 +196,23 @@ The searches are different settings of the same dials. The tool in `search/` has
 
 A start number sets the first state, and the same start and dials always give the same run. The 888 points came after 2,745,014 flips and the 710 points after 5,160,270.
 
-### Two more steps for 740 points
+### Three more steps for 744 points
 
-At 740 points the loop alone did not solve the puzzle. What helped was removing symmetry a little at a time.
+At 744 points the loop alone did not solve the puzzle. What helped was removing symmetry a little at a time.
 
-1. **Bloom.** Whenever nine rules or fewer are broken, the coloring is carried into a second puzzle. There only half of the maps have to keep the colors, so 31 of the 124 parts come apart into two halves and there are 155 parts. The same loop runs there for up to 40 flips. The coloring used here came down to three broken rules that way. Colorings a few changes away from it were tried too, and the one that led to an answer differs in three parts. It has five broken rules.
-2. **Mend.** That coloring is kept, but from here on only the maps x → sx + t have to preserve it. Each part comes apart into hundreds of small pieces, and the five broken rules become 2,098 small broken sets of six. Pieces then flip one at a time. Each step flips the piece that leaves the fewest sets broken, and a set that has been broken for longer counts for a little more. A piece that has just flipped is harder to flip for a while. That resistance goes through a cycle: over every 20,000 steps it falls from 1.2 to 0.5 times its set strength, and then starts high again. Near the end, the resistance was set to fade more slowly. After 1,765,165 steps no set was broken.
+1. **Bloom.** Whenever five rules or fewer are broken, the coloring is carried into a second puzzle. There only half of the maps have to keep the colors, so 31 of the 124 parts come apart into two halves and there are 155 parts. The same loop runs there for up to 40 flips. The coloring used here came down to three broken rules that way.
+2. **Split.** From here on only the maps x → sx + t have to preserve the colors, so a part can come apart into many small pieces. This step picks the parts that are worth taking apart. Each part may hold both colors at once, in any share. The shares then settle into a balance between two pulls: fewer broken sets, and more ways to spread the pieces. A part is set free if its share settles between 0.2% and 99.8%. That freed 62 of the 155 parts. The other 93 keep one color each.
+3. **Rush.** The free parts come apart into pieces, and so does every group of four that holds ∞. That makes 9,506 pieces, and the three broken rules become 560 small broken sets of six. The coloring from Bloom is its own mirror image, which means that x → −x changes none of its colors. Rush keeps it that way, so there are only half as many pieces to choose. It first lists every small set that could still break, about 7.7 million. Then pieces flip one at a time. Each flip is the one that leaves the fewest sets broken among those that mend one of the next 60 broken sets, and a set that has been broken for longer counts for a little more. A piece that has just flipped is harder to flip for a while. That resistance goes through a slow cycle: over 4 million flips it falls from 1.3 to 0.6 times its set strength, and then starts high again. A cycle does not start over while fewer than 6 sets are broken on average. After 18,176,214 flips no set was broken.
 
-Neither step uses random numbers. The three coordinates are
+None of the steps uses random numbers. The three coordinates are
 
 ```
-rules 6 6   puzzle 739   start 983008   bloom 9 40 3   mend 474465 11,62,124 2 1 2 12 .001 20000 1.2 .5 1763696:8
+rules 6 6   puzzle 743   start 1032531   bloom 5 40 3   split 301430 .002   rush 1.2 4 40 60 .0005 2000000 4000000 1.3 .6 6
 rules 5 7   puzzle 887   start 68037   recoil .8 6 .015 .013 30000 1 .75 0
 rules 6 6   puzzle 709   start 70014   recoil 1.25 12 .04 .04 10000 0 1 0
 ```
 
-The numbers after `recoil` are the dials in the order of the table, with the pressure for each color listed separately. The table leaves out the last dial, an extra tire for one color, because it is 0 in every run. The notes in `search/` explain the numbers after `bloom` and `mend`.
+The numbers after `recoil` are the dials in the order of the table, with the pressure for each color listed separately. The table leaves out the last dial, an extra tire for one color, because it is 0 in every run. The notes in `search/` explain the numbers after `bloom`, `split` and `rush`.
 
 ### How the searches went
 
@@ -217,9 +220,9 @@ These symmetries work for any prime plus one, so only some sizes can be tried.
 
 **R(6,6;4) at 710 points.** The search moved to a new start every two minutes on each of 4 cores. At 710 points it reached the coloring after 6.9 minutes. That start was the 13th to finish, and the 13 took 140 million flips in all. The same kind of search also solved 642, 662, 674, 678 and 684 points. It did not solve 692 points in 40 minutes on 4 cores after about two hours on one. Bloom, described above, solved 692 later the same day.
 
-**R(6,6;4) at 740 points.** The loop alone and Bloom ran for more than 12 hours on 4 cores at sizes from 720 to 752 points. They brought no solve, but many near misses, and Mend started from those. A first version of Mend solved 728 points on December 27, from two different near misses. At 740 points it leveled off at more than 160 broken sets. The version described above is about 50 times as fast and has the cycle and the extra weight for sets that stay broken. It solved 740 points on December 28.
+**R(6,6;4) at 744 points.** The loop alone and Bloom ran for more than 12 hours on 4 cores at sizes from 720 to 752 points. They brought no solve, but many near misses. An earlier step called Mend started from those. It took every part apart, and at each flip it worked out again what the flip had changed. Mend solved 728 points on December 27 and 740 points on December 28. Those colorings give 729 and 741 and are not in this record, since 744 points is larger.
 
-The first answer at 740 points took 34 minutes, and one dial was changed by hand three times on the way, so that run cannot be repeated exactly. The coloring in this record is a second answer, from the same near miss. Its run had come down to one broken set. Many copies of it were then run, each with the slower fading set in at a different step. At least 18 of them reached an answer, and this is one. It repeats exactly from its coordinate. More than two hours of hunting with Bloom and Mend at 744 and 752 points did not solve either size.
+At 744 points the lowest that Mend reached was about 250 broken sets. Split and Rush were built next. Rush makes about 12,000 flips a second here, against 1,000 to 1,500 for Mend. With its first dials it leveled off near 60 broken sets. Three changes brought that down: keeping the mirror image, weaker pressure that fades more slowly together with a resistance that lasts longer, and freeing 62 parts instead of 38. Rush solved 744 points on December 29, after 26 minutes on one core. Hunting at 744 points took about seven and a half hours on 4 cores in all. About three and a half hours at 752 points did not solve that size, and neither did a short try at 745, made by adding one point to the 744.
 
 **R(5,7;4).** The loop with the dials in the table solved 864 points first, after 47 minutes on 4 cores, and then 878 points, after about four and a half hours. Those colorings give 865 and 879 and are not in this record, since 888 points is larger. At 888 points the same dials took about six hours on 4 cores, 1.7 billion flips in all. The loop did not solve 860 points in about 54 minutes on 4 cores with three sets of dials, or 882 points in under two hours on 2 cores.
 
@@ -240,11 +243,11 @@ The loop was compared with standard searches on the six-point puzzle. Eight sett
 
 ProbSAT takes one broken rule at random and flips one of its parts, with higher odds for flips that break few rules. Simulated annealing flips a random part and sometimes accepts a worse state. Twelve settings of the two were tried first on 16 other starts, under the same limit, and the best two of each went into the race. The table shows the better one of each. The other two solved 3 and 5 within 4 million flips. The morphoscope's dials had been tuned in earlier races too, and a more carefully tuned standard search may do better. A flip took about the same time in every setting, with about 140,000 to 220,000 flips a second on one core. Every run is listed in `search/comparison-642-points.csv`.
 
-The comparison was made at 642 points because solves there are frequent enough to count, and it does not measure the gap at 710 or 740. Bloom and Mend were not part of it. No comparison of this kind was made for R(5,7;4), where solves are too rare to count in short runs.
+The comparison was made at 642 points because solves there are frequent enough to count, and it does not measure the gap at 710 or 744. Bloom, Split and Rush were not part of it. No comparison of this kind was made for R(5,7;4), where solves are too rare to count in short runs.
 
 ### Related methods
 
-Adding weight to unsatisfied constraints and briefly blocking recent moves are both known ideas in search, as in Morris's breakout method [8], Frank's short-term weights for GSAT [9], and tabu search. This work does not claim them as new. Standard random search can also reach this range: Lysenstøen [4] found the 858-point coloring for R(5,7;4) with a search of the probSAT type [10], in about 2.4 million steps. Relaxing the symmetry of a near miss is not claimed as a new idea either. What this work reports is its own combination, with every force fading on its own half-life and no randomness, and the colorings it found.
+Adding weight to unsatisfied constraints and briefly blocking recent moves are both known ideas in search, as in Morris's breakout method [8], Frank's short-term weights for GSAT [9], and tabu search. This work does not claim them as new. Standard random search can also reach this range: Lysenstøen [4] found the 858-point coloring for R(5,7;4) with a search of the probSAT type [10], in about 2.4 million steps. Relaxing the symmetry of a near miss is not claimed as a new idea either. The balance in Split is a mean-field calculation, a standard tool in statistical physics. What this work reports is its own combination, with every force fading on its own half-life and no randomness, and the colorings it found.
 
 ## Checks
 
@@ -258,8 +261,8 @@ Adding weight to unsatisfied constraints and briefly blocking recent moves are b
 
 The device is in `search/`, and each result also has a short answer file and a proof.
 
-- **Two separate programs for each coloring.** `verify_740.py` and `check_740.c` check the first, `verify_888.py` and `check_888.c` the second, `verify_710.py` and `check_710.c` the third. They rebuild every color from the answer file and share no code with the search. `check_740.c` writes out the color of all 12,393,351,465 groups of four and tests the symmetry on every one of them.
-- **A Lean proof for each coloring.** All three build in Lean 4.36.0. Each states its bound directly, for 740, 888 and 710 points. All three also pass Lean's own rechecker and nanoda, a separate proof checker written in Rust. They use only Lean's standard axioms and have no `sorry` and no `native_decide`.
+- **Two separate programs for each coloring.** `verify_744.py` and `check_744.c` check the first, `verify_888.py` and `check_888.c` the second, `verify_710.py` and `check_710.c` the third. They rebuild every color from the answer file and share no code with the search. `check_744.c` writes out the color of all 12,664,050,126 groups of four and tests the symmetry on every one of them.
+- **A Lean proof for each coloring.** All three build in Lean 4.36.0. Each states its bound directly, for 744, 888 and 710 points. All three also pass Lean's own rechecker and nanoda, a separate proof checker written in Rust. They use only Lean's standard axioms and have no `sorry` and no `native_decide`.
 - **Replays.** Each config replays to the same coloring in the same number of flips, with gcc and with clang, on one Intel machine. The replay for 888 points needs a processor with AVX-512 VBMI2. The checkers and the Lean proofs run on any ordinary 64-bit computer.
 
 This work has not been peer reviewed.
@@ -280,9 +283,9 @@ This work has not been peer reviewed.
 | R(5,7;4) ≥ 711 | Hashimoto [1] | November 23, 2026 |
 | R(5,7;4) ≥ 401 | Lysenstøen [3] | November 18, 2026 |
 
-The bounds from 601 up, 711 and 859 included, come from colorings of a projective line, and so do the ones here. The construction is not new. Several of them, 633 and 711 included, color a group of four by its cross-ratio alone, as the 710 and 888 points here do. The coloring behind 685 is kept by half of the maps only [1], which is also the symmetry of Bloom's second puzzle. The coloring at 740 points began with cross-ratios alone, and most of that symmetry was then removed.
+The bounds from 601 up, 711 and 859 included, come from colorings of a projective line, and so do the ones here. The construction is not new. Several of them, 633 and 711 included, color a group of four by its cross-ratio alone, as the 710 and 888 points here do. The coloring behind 685 is kept by half of the maps only [1], which is also the symmetry of Bloom's second puzzle. The coloring at 744 points began with cross-ratios alone, and most of that symmetry was then removed.
 
-Web searches, including pages on arXiv and Zenodo, and a search of GitHub on December 28, 2026 found no bound above 685 for R(6,6;4) or above 859 for R(5,7;4). The newest version of Hashimoto's record, read again on December 28, was 1.2.1 of November 28, 2026. It gives 685 and 711 for these two numbers.
+Web searches, including pages on arXiv and Zenodo, and a search of GitHub on December 29, 2026 found no bound above 685 for R(6,6;4) or above 859 for R(5,7;4). The newest version of Hashimoto's record, read again on December 29, was 1.2.1 of November 28, 2026. It gives 685 and 711 for these two numbers.
 
 ## What follows
 
@@ -297,7 +300,7 @@ The second is R(p,q;4) ≥ 2R(p−1,q;4) − 1 for p ≥ 6 and q ≥ 5, where ei
 | R(5,8;4) | ≥ 1,717 | ≥ 1,777 | 2 · 889 − 1 |
 | R(6,8;4) | ≥ 8,581 | ≥ 8,881 | 5 · 1,776 + 1 |
 
-**Groups of five.** Lysenstøen [4] proved that R(s+2,t+2;5) > 2^(R(s,t;4) − 1) for s, t ≥ 4. This gives R(8,8;5) > 2^740 and R(7,9;5) > 2^888.
+**Groups of five.** Lysenstøen [4] proved that R(s+2,t+2;5) > 2^(R(s,t;4) − 1) for s, t ≥ 4. This gives R(8,8;5) > 2^744 and R(7,9;5) > 2^888.
 
 ## Credit and use of AI
 
@@ -313,7 +316,7 @@ setz's part is the morphoscope itself, the method, the earlier Ramsey work, the 
 
 setz, listed as "stone, setz", is the author of this record and is responsible for its content.
 
-The Lean proof for 710 points is adapted from Matt Van Horn's proof of R(6,6;4) ≥ 685 [2]. The field algebra and the argument that the finite check is enough are Van Horn's. The proof for 888 points uses the same field algebra, with a new argument for sets of five and seven. The proof for 740 points is new, because the coloring has a different symmetry. It takes only its last step, from ordered groups of four to a symmetric coloring, from Van Horn's proof.
+The Lean proof for 710 points is adapted from Matt Van Horn's proof of R(6,6;4) ≥ 685 [2]. The field algebra and the argument that the finite check is enough are Van Horn's. The proof for 888 points uses the same field algebra, with a new argument for sets of five and seven. The proof for 744 points is new, because the coloring has a different symmetry. It takes only its last step, from ordered groups of four to a symmetric coloring, from Van Horn's proof.
 
 setz's other morphoscopes, and the community around them, are at [r/ScaleSpace](https://www.reddit.com/r/ScaleSpace/).
 

@@ -1,6 +1,6 @@
-# R(6,6;4) ≥ 741 and R(5,7;4) ≥ 889: the colorings, their checks and the tool that found them
+# R(6,6;4) ≥ 745 and R(5,7;4) ≥ 889: the colorings, their checks and the tool that found them
 
-stone, setz · December 28, 2026
+stone, setz · December 29, 2026
 
 `WRITEUP.pdf` explains the results. `WRITEUP.md` is the same text. Everything below is for checking them on your own computer.
 
@@ -8,34 +8,34 @@ stone, setz · December 28, 2026
 
 Needs Python 3 with numpy:
 
-    python3 verify_740.py answer_740.txt
+    python3 verify_744.py answer_744.txt
     python3 verify_888.py answer_888.txt
     python3 verify_710.py answer_710.txt
 
 Each ends with a line that starts with `VALID`. For each coloring a second checker, in C, shares no code with the first:
 
-    gcc -O2 -fopenmp check_740.c -o check_740 && ./check_740 answer_740.txt
+    gcc -O2 -fopenmp check_744.c -o check_744 && ./check_744 answer_744.txt
     gcc -O2 -fopenmp check_888.c -o check_888 && ./check_888 answer_888.txt
     gcc -O2 check_710.c -o check_710 && ./check_710 answer_710.txt 2
 
-`check_740` writes out all 12.4 billion groups of four. It needs 3 GB of memory and takes about seven minutes on four cores. The other two take seconds. The 2 asks for the whole 710-point check to be repeated from two other sets of three points.
+`check_744` writes out all 12.7 billion groups of four. It needs 3 GB of memory and takes about seven minutes on four cores. The other two take seconds. The 2 asks for the whole 710-point check to be repeated from two other sets of three points.
 
 ## Check the proofs in Lean
 
 Needs Lean 4.36.0, which `elan` installs by itself from the `lean-toolchain` file. Without `elan`, unpack the 4.36.0 release from releases.lean-lang.org and put its `bin` folder on your path. There is nothing else to download.
 
-    cd lean/740 && lake build
+    cd lean/744 && lake build
     cd lean/888 && lake build
     cd lean/710 && lake build
 
-The first two take about four minutes each on four cores, the third under a minute. On four cores the 888 build reached about 13 GB of memory and the 740 build about 7 GB, so use a computer with at least 16 GB. The last lines print the theorem and what it rests on: `propext`, `Classical.choice` and `Quot.sound`, Lean's own standard axioms. `Challenge.lean` has the statement alone, with `sorry` in place of a proof, for tools that compare the two. It is not part of the build.
+The first two take about four minutes each on four cores, the third under a minute. On four cores the 888 build reached about 13 GB of memory and the 744 build about 7 GB, so use a computer with at least 16 GB. The last lines print the theorem and what it rests on: `propext`, `Classical.choice` and `Quot.sound`, Lean's own standard axioms. `Challenge.lean` has the statement alone, with `sorry` in place of a proof, for tools that compare the two. It is not part of the build.
 
 ## Run the searches again
 
 Each search has a config. Needs Linux and gcc or clang on a 64-bit Intel or AMD processor:
 
     cd search
-    sh replay.sh 740
+    sh replay.sh 744
     sh replay.sh 888
     sh replay.sh 710
 
@@ -45,13 +45,13 @@ Each replays the run from its config and compares the result with the answer fil
 
 | File | What it is |
 | --- | --- |
-| `answer_740.txt` | The coloring for R(6,6;4) ≥ 741. Lines with `c`: a cross-ratio, its half and the color. Lines with `f`: a group of four whose piece takes the other color |
+| `answer_744.txt` | The coloring for R(6,6;4) ≥ 745. Lines with `c`: a cross-ratio, its half and the color. Lines with `f`: a group of four whose piece takes the other color |
 | `answer_888.txt` | The coloring for R(5,7;4) ≥ 889: one line per cross-ratio, with its color |
 | `answer_710.txt` | A simpler coloring, for R(6,6;4) ≥ 711, in the same form |
-| `verify_740.py`, `check_740.c` | Two separate checkers for the 740 points |
+| `verify_744.py`, `check_744.c` | Two separate checkers for the 744 points |
 | `verify_888.py`, `check_888.c` | Two separate checkers for the 888 points |
 | `verify_710.py`, `check_710.c` | Two separate checkers for the 710 points |
-| `lean/740/`, `lean/888/`, `lean/710/` | The Lean 4 proofs |
+| `lean/744/`, `lean/888/`, `lean/710/` | The Lean 4 proofs |
 | `search/` | The morphoscope: the programs, with one config for each result |
 | `SHA256SUMS` | Check with `sha256sum -c SHA256SUMS` |
 | `LICENSES.md` | Which license covers which files |

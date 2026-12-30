@@ -1,16 +1,16 @@
 # Morphoscope: one config for each result
 
-Built on setz's morphoscope method. A medium of two-color parts with conflicting pulls is moved by a single loop and steered with dials until no rule is broken. The 888 and 710 points come from one program, `morphoscope`, and were found with earlier versions of it. The 740 points took two more steps after the same loop, in `bloom-mend/`. Each config replays to the same coloring in the same number of flips.
+Built on setz's morphoscope method. A medium of two-color parts with conflicting pulls is moved by a single loop and steered with dials until no rule is broken. The 888 and 710 points come from one program, `morphoscope`, and were found with earlier versions of it. The 744 points took three more steps after the same loop, in `bloom-rush/`. Each config replays to the same coloring in the same number of flips.
 
 | Config | Result | Rules | Start | Flips to the answer |
 | --- | --- | --- | --- | --- |
-| `configs/740-points.txt` | R(6,6;4) ≥ 741 | no six points all one color | 983008 | 474,465, then 1,765,165 steps of Mend |
+| `configs/744-points.txt` | R(6,6;4) ≥ 745 | no six points all one color | 1032531 | 301,430, then 18,176,214 flips of Rush |
 | `configs/710-points.txt` | R(6,6;4) ≥ 711 | no six points all one color | 70014 | 5,160,270 |
 | `configs/888-points.txt` | R(5,7;4) ≥ 889 | no five points all A, no seven points all B | 68037 | 2,745,014 |
 
 ## Replay the results
 
-    sh replay.sh 740
+    sh replay.sh 744
     sh replay.sh 888
     sh replay.sh 710
 
@@ -68,38 +68,38 @@ The 710-point answer was found by the kind then called `strongest`. It is this s
 
 `recoil.h` has the loop, written once. Each medium file includes it.
 
-- `medium_6_6.c`: every set of six points is one rule, listed at the start (about 16 seconds near 700 points). A rule that contains a shorter rule of 9 parts or fewer is dropped. `bloom-mend/build.c` does the same with 8 parts or fewer. Some covered rules stay in the lists, and a replay needs them there. Both colors share the rules, so dials 3 and 4 have to be equal and dial 7 has to be 1.
+- `medium_6_6.c`: every set of six points is one rule, listed at the start (about 16 seconds near 700 points). A rule that contains a shorter rule of 9 parts or fewer is dropped. `bloom-rush/build.c` does the same with 8 parts or fewer. Some covered rules stay in the lists, and a replay needs them there. Both colors share the rules, so dials 3 and 4 have to be equal and dial 7 has to be 1.
 - `medium_5_7.c`: the rules of five are listed, and one that contains a shorter rule of 3 parts or fewer is dropped, which leaves no covered rule at 888 points. The rules of seven, about 121 million before repeats are merged, are found as the run goes. A part that is alone in a rule of five is set to B at the start and stays B. It needs a processor with AVX-512 VBMI2 (Intel Ice Lake or newer, AMD Zen 4 or newer). On another processor the program builds without this medium, and everything with `rules 6 6` still runs.
 
 The two mediums keep their sums in different precision, single for 6 6 and double for 5 7, as the two earlier versions did. With both kept, each result replays to the flip.
 
-## The 740 points: Bloom, then Mend
+## The 744 points: Bloom, Split, then Rush
 
-`configs/740-points.txt` is read by `replay.sh`, not by `morphoscope`. The two programs are in `bloom-mend/`. Neither uses random numbers while it runs.
+`configs/744-points.txt` is read by `replay.sh`, not by `morphoscope`. The programs are in `bloom-rush/`. None of them uses random numbers while it runs.
 
-- **Bloom** runs `recoil` with dials .8, 12, .04, 10000 and 1 on the puzzle with full symmetry. In `bloom 9 40 3`, the 9 says to carry the coloring over whenever 9 rules or fewer are broken, and the 40 says to run the loop for up to 40 flips on the puzzle with less symmetry. Colorings that come down to 3 broken rules or fewer are written to `near-misses.txt`.
-- **Mend** starts from one of those. The numbers after `mend` are, in order:
+- **Bloom** runs `recoil` with dials .8, 12, .04, 10000 and 1 on the puzzle with full symmetry. In `bloom 5 40 3`, the 5 says to carry the coloring over whenever 5 rules or fewer are broken, and the 40 says to run the loop for up to 40 flips on the puzzle with less symmetry. Colorings that come down to 3 broken rules or fewer are written to `near-misses.txt`.
+- **Split** picks the parts of one of those that are worth taking apart. In `split 301430 .002`, the first number is the flip at which the near miss was met. A part is set free when its share of each color settles above .002. The other parts keep one color.
+- **Rush** takes the free parts apart and flips the pieces. The numbers after `rush` are, in order:
 
 | Number | Meaning |
 | --- | --- |
-| 474465 | The flip at which the near miss was met |
-| 11,62,124 | Three parts of the near miss that change color before Mend begins. A `-` means none |
-| 2 | Rest: added to the cost of a piece each time it flips |
-| 1 and 2 | The half-life of that rest: 1 times the number of broken sets, plus 2 steps |
-| 12 | How many broken sets are worked out again at each step, at most |
-| .001 | Pressure: how much more a set counts for each step it stays broken |
-| 20000 1.2 .5 | The cycle: the rest is multiplied by a factor that falls from 1.2 to .5 over 20,000 steps and then starts over |
-| 1763696:8 | From this step on, the 2 in the half-life becomes 8 |
+| 1.2 | Rest: added to the cost of a piece each time it flips |
+| 4 and 40 | The half-life of that rest: 4 times the number of broken sets, plus 40 flips |
+| 60 | How many broken sets are looked at for each flip, at most |
+| .0005 | Pressure: how much heavier one broken set gets at each flip, taken in turn |
+| 2000000 | The half-life of that added weight, in flips |
+| 4000000 1.3 .6 | The cycle: the rest is multiplied by a factor that falls from 1.3 to .6 over 4 million flips and then starts over |
+| 6 | Hold: a cycle does not start over while the running average of broken sets is below 6 |
 
-To hunt at 740 points or another prime plus one:
+To hunt at 744 points or another prime plus one, where the prime is 3 mod 4 for Rush:
 
-    cd bloom-mend && sh build.sh
-    ./build 739 pgl && ./build 739
-    ./bloom 739 2400 1 1000000 9 40 4 100000 6
-    ./mend 739 near-misses.txt <start> <flip> - 900 2 .5 1 5 0 0 1 1
-    ./mend 739 near-misses.txt <start> <flip> - 2000000 2 1 2 12 .001 20000 1.2 .5
+    cd bloom-rush && sh build.sh
+    ./build 743 pgl && ./build 743
+    ./bloom 743 2400 1 1000000 5 40 4 100000 4
+    ./split 743 near-misses.txt <start> <flip> .002 parts.txt
+    ./rush 743 near-misses.txt <start> <flip> parts.txt 40000000 1.2 4 40 60 .0005 2000000 4000000 1.3 .6 6
 
-`<start>` and `<flip>` are the second and third numbers of a line in `near-misses.txt`. Most near misses are not mended. The first `mend` line is a short test: at 740 points the good ones were down to about 100 broken sets after 900 steps. The second is the long run for those.
+`<start>` and `<flip>` are the second and third numbers of a line in `near-misses.txt`. Most near misses are not solved. A good sign is an average of 10 to 20 broken sets near the end of a cycle.
 
 ## Files
 
@@ -109,8 +109,8 @@ To hunt at 740 points or another prime plus one:
 | `recoil.h` | The morphoscope: one loop. Also the two standard random searches |
 | `medium.h` | What every medium shares |
 | `medium_6_6.c`, `medium_5_7.c` | The two mediums |
-| `configs/740-points.txt`, `configs/888-points.txt`, `configs/710-points.txt` | The three results |
-| `bloom-mend/` | The two programs for the 740 points: `build.c` lists the rules, `bloom.c` and `mend.c` do the rest |
+| `configs/744-points.txt`, `configs/888-points.txt`, `configs/710-points.txt` | The three results |
+| `bloom-rush/` | The programs for the 744 points: `build.c` lists the rules, and `bloom.c`, `split.c` and `rush.c` are the three steps |
 | `configs/comparison-642-points.txt` | A race: the morphoscope whole, with one force taken away at a time, and the standard random searches |
 | `comparison-642-points.csv` | The outcome of that race: every run with its start, its flips and whether it solved |
 | `build.sh` | Compiles the program |

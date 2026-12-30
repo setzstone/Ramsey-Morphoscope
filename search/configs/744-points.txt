@@ -1,0 +1,13 @@
+# 744 points, colored so that no six points have all their groups of four in one color: R(6,6;4) >= 745.
+# Found December 29, 2026, in three steps by the programs in bloom-rush/. replay.sh reads this file.
+rules 6 6
+puzzle 743
+start 1032531
+# K: carry a coloring over when this many rules or fewer are broken. L: flips after each carry. Keep: write down colorings with this many broken rules
+# or fewer. The other dials are fixed in bloom.c
+bloom 5 40 3
+# the flip at which the near miss was met, and spare: a part is set free when its share settles between spare and 1 - spare
+split 301430 .002
+# rest, the two numbers of its half-life, looks, pressure, its half-life, the cycle (flips, high, low), and hold: a cycle does not start over while the
+# running average of broken sets is below this
+rush 1.2 4 40 60 .0005 2000000 4000000 1.3 .6 6
