@@ -2,7 +2,7 @@
 
 stone, setz · December 29, 2026
 
-Take some points. Any four of them are a group, and every group is red or blue. One pattern is forbidden. The most points that anyone has colored without it is the record. This repository holds two new records, the proofs that they are right, and the tool that found them.
+Take some points. Any four of them are a group, and every group is red or blue. One pattern is forbidden: in the first puzzle, six points whose groups of four all have the same color. The most points that anyone has colored without the forbidden pattern is the record. This repository holds two new records, the proofs that they are right, and the tool that found them.
 
 ### ▶ [Open the interactive page](https://setzstone.github.io/Ramsey-Morphoscope/)
 
@@ -11,6 +11,8 @@ It has the puzzle to try yourself and a replay of both solves, change by change.
 <p align="center">
   <a href="https://setzstone.github.io/Ramsey-Morphoscope/"><img src="pictures/records.png" width="480" alt="Puzzle 1, where six points whose groups are all the same color are forbidden: the old record is 684 points (Hashimoto, November 23, 2026) and the new record is 744 points (setz, December 29, 2026). Puzzle 2, where five points whose groups are all red or seven whose groups are all blue are forbidden: the old record is 858 points (Lysenstøen, November 26, 2026) and the new record is 888 points (setz, December 28, 2026). A button says: Open the interactive page."></a>
 </p>
+
+Each disc is a picture of a new coloring, and [how to read it](#how-to-read-a-ring-picture) comes further down. The 745 and 889 in the title are the same two records in the notation that mathematicians use, which counts one more. That is explained below too.
 
 The old records are the largest published colorings that web searches found up to December 29, 2026: [Hashimoto's](https://doi.org/10.5281/zenodo.24474219) for puzzle 1 and [Lysenstøen's](https://arxiv.org/abs/2612.00040) for puzzle 2. The full account, with the mathematics, is in [`WRITEUP.pdf`](WRITEUP.pdf).
 
@@ -22,7 +24,7 @@ Start with a small version. Every two points are joined by a line, and every lin
   <a href="https://setzstone.github.io/Ramsey-Morphoscope/#question"><img src="pictures/puzzle-small.gif" width="440" alt="Animation. Five points with every line between them red make 10 one-color triangles. The five lines of the star turn blue one at a time, and the count falls from 10 to 0. Then six points: all lines red make 20 one-color triangles. The six outside lines turn blue one at a time, and the count falls to 2, the lowest possible for six points."></a>
 </p>
 
-With 5 points it can be done. With 6 points it can't: however the lines are colored, at least two one-color triangles remain. So 6 is the first number of points that can't work. Finding that number is the goal in every version of the puzzle.
+With 5 points it can be done. With 6 points it can't: however the lines are colored, at least two one-color triangles remain. So 6 is the first number of points that can't work. Every version of the puzzle has such a first number.
 
 ### The records use the same game with bigger pieces
 
@@ -33,9 +35,9 @@ With 5 points it can be done. With 6 points it can't: however the lines are colo
 In the record puzzles, a color belongs to a group of four points and not to a line. What has to be avoided is called a **clash**.
 
 - **Puzzle 1:** a clash is six points whose 15 groups all have the same color.
-- **Puzzle 2:** a clash is five points whose groups are all red, or seven points whose groups are all blue.
+- **Puzzle 2:** the two colors have different rules. A clash is five points whose groups are all red, or seven points whose groups are all blue.
 
-Nobody knows the first number of points that can't work in either puzzle. But every coloring without a clash shows that this number is larger than its own number of points. So the score is simple: **more points is better.**
+In these two puzzles, nobody knows the first number of points that can't work. What can be done is to show that some number of points still works, by finding a coloring of that many points with no clash. Each such coloring proves that the unknown number is larger. So the score is simple: **more points is better.**
 
 Mathematicians call that first number a Ramsey number and write the rules in brackets. R(6,6;4) is puzzle 1 and R(5,7;4) is puzzle 2, and the 4 stands for groups of four. Since 744 points work in puzzle 1, R(6,6;4) ≥ 745. Since 888 points work in puzzle 2, R(5,7;4) ≥ 889.
 
@@ -51,13 +53,13 @@ setz uses the word for any tool in which many parts act on each other until a st
 
 ### The parts are blocks of groups
 
-744 points have 12,664,050,126 groups of four, too many to color one at a time. So the program only looks at colorings with a strong symmetry: when a group is moved around in certain ways, its copies must have the same color.
+744 points have 12,664,050,126 groups of four, too many to color one at a time. So the program only looks at colorings with a strong symmetry: when a group is moved around the circle, its copies must have the same color.
 
 <p align="center">
   <img src="pictures/blocks.png" width="440" alt="Three drawings of points on a circle. One group of four, drawn red. The same group with a few of its copies, turned around the circle, also red. All copies together, called one block, all red.">
 </p>
 
-All the groups that are tied together like this form one **block**, and each block is red or blue. The 744 points have 124 blocks, and the 888 points have 148.
+Turning the circle is only the simplest such move, and the picture shows that one alone. All the groups that are tied together by these moves form one **block**, and each block is red or blue. The 744 points have 124 blocks, and the 888 points have 148.
 
 ### What a run does
 
@@ -70,19 +72,23 @@ The dials set how strong these two effects are and how fast they wear off. The s
 
 ## Watch 888 points get to 0 clashes
 
-First, how to read the pictures:
+### How to read a ring picture
+
+The points stand on a circle. All groups at once would cover the picture, so it shows only the groups whose four points form a rectangle, each in its color. With hundreds of points the rectangles blend into rings, and where red and blue rings are too thin to tell apart, they look purple.
 
 <p align="center">
   <img src="pictures/ring-reading.png" width="440" alt="Three round charts of the new 744-point coloring. With 12 of its points, single red and blue rectangles can be told apart, and one is outlined. With 62 points the rectangles overlap. With all 744 points they blend into rings.">
 </p>
 
-The points stand on a circle. Four points that form a rectangle are a group, and the rectangle is drawn in that group's color. With hundreds of points, the rectangles blend into rings. Where red and blue rings are too thin to tell apart, they look purple.
+The example is the new 744-point coloring, drawn with 12 of its points, with 62, and with all of them. The discs at the top of this page are pictures of this kind.
+
+### The replay
 
 What to watch:
 
-- **Dim and bright.** A block is dim while it is still going to change, and bright once it has its final color. Nothing in the run knew which change would be a block's last. The replay can mark it because the run is over.
-- **The white line** counts the clashes. A run is solved when the line reaches 0.
-- **The three panels** under the bar show the first 100 changes one by one, then samples of the long middle, then the last 4,100 changes one by one.
+- **Dim and bright.** A block is dim while it is still going to change, and bright once it has its final color. For most of the run nearly everything stays dim, because nearly every block changes again later. Nothing in the run knew which change would be a block's last. The replay can mark it because the run is over.
+- **The white line** counts the clashes. It falls fast at first, then wanders for millions of changes, and drops to 0 only on the very last change.
+- **The bar on top** is the whole run. The three panels under it enlarge its start, its middle and its end: the first 100 changes one by one, then 1 change in every 44,932, then the last 4,100 one by one.
 
 <p align="center">
   <a href="https://setzstone.github.io/Ramsey-Morphoscope/#solve2"><img src="pictures/solve-888.gif" width="440" alt="Animation of the run that solved puzzle 2 at 888 points. A ring picture of the coloring and a strip of 148 squares, one for each block, stay dim while blocks keep changing. Readings show the change number, the blocks that have settled, and the clashes, which start at 160 billion. In the last few thousand changes the blocks settle one after another and turn bright. On the last of 2,745,014 changes the clashes go to 0."></a>
@@ -92,11 +98,13 @@ The run took 2,745,014 changes. It was not the first try. Runs with these dial s
 
 ## Puzzle 1 needed three steps
 
-At 744 points, changing whole blocks always left some clashes. So two more steps were added, in which some blocks are cut into smaller parts called **tiles**.
+Puzzle 1 was harder. At 744 points, runs that only changed whole blocks kept ending with clashes left. So two more steps were added, in which some blocks are cut into smaller parts called **tiles**.
 
-1. **Change whole blocks.** 301,430 changes of the same kind as in the 888-point run. Now and then, the run also tries some blocks in two halves with a color each. Clashes are left at the end.
+1. **Change whole blocks.** 301,430 changes of the same kind as in the 888-point run. Now and then, the run also lets some blocks come apart into two halves, each with its own color. Clashes are left at the end.
 2. **Break some blocks into tiles.** One calculation works out which blocks need some of both colors: 51 of the 124. The others stay whole.
-3. **Change single tiles.** 18,176,214 changes, which took 26 minutes on one core. At the end no clash is left.
+3. **Change single tiles.** There are 23,064 tiles in all, and 9,506 of them may change. This step made 18,176,214 changes, which took 26 minutes on one core. At the end no clash is left.
+
+The animation shows the ring picture in steps 1 and 2. In step 3 it switches to another picture: every square is a block, every dot in it is a tile, and a yellow dot is a tile that is part of a clash. The bar on top is the whole solve, with step 1 as the thin sliver at its left end.
 
 <p align="center">
   <a href="https://setzstone.github.io/Ramsey-Morphoscope/#solve1"><img src="pictures/solve-744.gif" width="440" alt="Animation of the whole solve of puzzle 1 at 744 points, in three steps. Step 1, change whole blocks: the ring picture brightens as the 124 blocks settle, and 513 million clashes are left. Step 2, break some blocks into tiles: 51 of the 124 blocks are broken, and 308 million clashes are left. Step 3, change single tiles: each block is drawn as a square of small dots, yellow dots are tiles in a clash, and the yellow dots die out until the clashes reach 0 on change 18,477,644."></a>
