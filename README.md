@@ -218,4 +218,17 @@ A joint effort between setz and Claude, an AI model made by Anthropic. The morph
 
 The pictures and animations were drawn by Claude from the answer files and the recorded runs, with the drawing code of the interactive page.
 
-setz's other morphoscopes, and the community around them, are at [r/ScaleSpace](https://www.reddit.com/r/ScaleSpace/).
+## Acknowledgements
+
+setz thanks the [r/ScaleSpace](https://www.reddit.com/r/ScaleSpace/) community for financially supporting this effort.
+
+## More links
+
+More of setz's work, and the community around it:
+
+- [r/ScaleSpace](https://www.reddit.com/r/ScaleSpace/), the community
+- [Scale Space Early Access](https://setzstone.itch.io/scale-space) on itch.io
+- [Scale Space Cymatist](https://setzstone.itch.io/cymatist) on itch.io
+- [The Clelian hourglass discovery](https://www.reddit.com/r/ScaleSpace/s/wg5hoM6QPE), a post on r/ScaleSpace
+- [Scale Space Synthesist](https://zenodo.org/records/20436973) on Zenodo
+- [How a Morphoscope Works](https://setzstone.github.io/Morphoscope/), setz's introduction to morphoscopes
