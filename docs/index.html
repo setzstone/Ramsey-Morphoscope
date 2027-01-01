@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ramsey colorings found with a morphoscope</title>
+<meta name="claude:search" content="One long page about two new records in a coloring puzzle, R(6,6;4) ≥ 745 and R(5,7;4) ≥ 889. It opens with the old and new records side by side, then a small game that explains the puzzle, what a morphoscope is, and replays of both solves with pictures that come apart and build up again. Tabs stay on screen. Dark navy page with red and blue rings and brass details.">
+<meta name="description" content="A coloring puzzle, two new records in it, and replays of how they were found.">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<svg class="defs" aria-hidden="true"><defs>
+<symbol id="i-puzzle" viewBox="0 0 48 48"><path fill="none" stroke="currentColor" stroke-width="3" d="M12 14L36 10L39 35L15 39Z"/><circle cx="12" cy="14" r="5"/><circle cx="36" cy="10" r="5"/><circle cx="39" cy="35" r="5"/><circle cx="15" cy="39" r="5"/></symbol>
+<symbol id="i-records" viewBox="0 0 48 48"><rect x="4" y="12" width="28" height="9" rx="1.5" opacity=".45"/><rect x="4" y="27" width="40" height="9" rx="1.5"/></symbol>
+<symbol id="i-method" viewBox="0 0 48 48"><circle fill="none" stroke="currentColor" stroke-width="3" cx="24" cy="26" r="15"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M24 26L33 15M6 40L9 37M42 40L39 37M24 5V7"/></symbol>
+<symbol id="i-bloom" viewBox="0 0 48 48"><rect x="4.0" y="4.0" width="12.0" height="12.0" opacity=".5"/><rect x="18.0" y="4.0" width="12.0" height="12.0" opacity=".5"/><rect x="32.0" y="4.0" width="12.0" height="12.0" opacity=".5"/><rect x="4.0" y="18.0" width="12.0" height="12.0" opacity=".5"/><rect x="18.0" y="18.0" width="12.0" height="12.0" fill="#E6CC84"/><rect x="32.0" y="18.0" width="12.0" height="12.0" opacity=".5"/><rect x="4.0" y="32.0" width="12.0" height="12.0" opacity=".5"/><rect x="18.0" y="32.0" width="12.0" height="12.0" opacity=".5"/><rect x="32.0" y="32.0" width="12.0" height="12.0" opacity=".5"/></symbol>
+<symbol id="i-split" viewBox="0 0 48 48"><rect x="4" y="15" width="18" height="18" rx="1.5" opacity=".5"/><rect x="27" y="15" width="5" height="5"/><rect x="33.500" y="15" width="5" height="5"/><rect x="40" y="15" width="5" height="5"/><rect x="27" y="21.500" width="5" height="5"/><rect x="33.500" y="21.500" width="5" height="5"/><rect x="40" y="21.500" width="5" height="5"/><rect x="27" y="28" width="5" height="5"/><rect x="33.500" y="28" width="5" height="5"/><rect x="40" y="28" width="5" height="5"/></symbol>
+<symbol id="i-rush" viewBox="0 0 48 48"><rect x="4.0" y="4.0" width="4.7" height="4.7" opacity=".5"/><rect x="9.9" y="4.0" width="4.7" height="4.7" opacity=".5"/><rect x="15.8" y="4.0" width="4.7" height="4.7" opacity=".5"/><rect x="21.7" y="4.0" width="4.7" height="4.7" opacity=".5"/><rect x="27.6" y="4.0" width="4.7" height="4.7" opacity=".5"/><rect x="33.5" y="4.0" width="4.7" height="4.7" opacity=".5"/><rect x="39.4" y="4.0" width="4.7" height="4.7" opacity=".5"/><rect x="4.0" y="9.9" width="4.7" height="4.7" opacity=".5"/><rect x="9.9" y="9.9" width="4.7" height="4.7" opacity=".5"/><rect x="15.8" y="9.9" width="4.7" height="4.7" opacity=".5"/><rect x="21.7" y="9.9" width="4.7" height="4.7" opacity=".5"/><rect x="27.6" y="9.9" width="4.7" height="4.7" opacity=".5"/><rect x="33.5" y="9.9" width="4.7" height="4.7" opacity=".5"/><rect x="39.4" y="9.9" width="4.7" height="4.7" opacity=".5"/><rect x="4.0" y="15.8" width="4.7" height="4.7" opacity=".5"/><rect x="9.9" y="15.8" width="4.7" height="4.7" opacity=".5"/><rect x="15.8" y="15.8" width="4.7" height="4.7" opacity=".5"/><rect x="21.7" y="15.8" width="4.7" height="4.7" opacity=".5"/><rect x="27.6" y="15.8" width="4.7" height="4.7" fill="#E6CC84"/><rect x="33.5" y="15.8" width="4.7" height="4.7" opacity=".5"/><rect x="39.4" y="15.8" width="4.7" height="4.7" opacity=".5"/><rect x="4.0" y="21.7" width="4.7" height="4.7" opacity=".5"/><rect x="9.9" y="21.7" width="4.7" height="4.7" opacity=".5"/><rect x="15.8" y="21.7" width="4.7" height="4.7" opacity=".5"/><rect x="21.7" y="21.7" width="4.7" height="4.7" opacity=".5"/><rect x="27.6" y="21.7" width="4.7" height="4.7" opacity=".5"/><rect x="33.5" y="21.7" width="4.7" height="4.7" opacity=".5"/><rect x="39.4" y="21.7" width="4.7" height="4.7" opacity=".5"/><rect x="4.0" y="27.6" width="4.7" height="4.7" opacity=".5"/><rect x="9.9" y="27.6" width="4.7" height="4.7" opacity=".5"/><rect x="15.8" y="27.6" width="4.7" height="4.7" opacity=".5"/><rect x="21.7" y="27.6" width="4.7" height="4.7" opacity=".5"/><rect x="27.6" y="27.6" width="4.7" height="4.7" opacity=".5"/><rect x="33.5" y="27.6" width="4.7" height="4.7" opacity=".5"/><rect x="39.4" y="27.6" width="4.7" height="4.7" opacity=".5"/><rect x="4.0" y="33.5" width="4.7" height="4.7" opacity=".5"/><rect x="9.9" y="33.5" width="4.7" height="4.7" opacity=".5"/><rect x="15.8" y="33.5" width="4.7" height="4.7" opacity=".5"/><rect x="21.7" y="33.5" width="4.7" height="4.7" opacity=".5"/><rect x="27.6" y="33.5" width="4.7" height="4.7" opacity=".5"/><rect x="33.5" y="33.5" width="4.7" height="4.7" opacity=".5"/><rect x="39.4" y="33.5" width="4.7" height="4.7" opacity=".5"/><rect x="4.0" y="39.4" width="4.7" height="4.7" opacity=".5"/><rect x="9.9" y="39.4" width="4.7" height="4.7" opacity=".5"/><rect x="15.8" y="39.4" width="4.7" height="4.7" opacity=".5"/><rect x="21.7" y="39.4" width="4.7" height="4.7" opacity=".5"/><rect x="27.6" y="39.4" width="4.7" height="4.7" opacity=".5"/><rect x="33.5" y="39.4" width="4.7" height="4.7" opacity=".5"/><rect x="39.4" y="39.4" width="4.7" height="4.7" opacity=".5"/></symbol>
+<symbol id="i-more" viewBox="0 0 48 48"><circle fill="none" stroke="currentColor" stroke-width="3" cx="24" cy="24" r="19"/><circle fill="none" stroke="currentColor" stroke-width="3" cx="24" cy="24" r="12.5"/><circle cx="24" cy="24" r="5.5"/></symbol>
+<symbol id="i-compare" viewBox="0 0 48 48"><circle fill="none" stroke="currentColor" stroke-width="3" cx="13" cy="24" r="10"/><circle cx="35" cy="24" r="11.5"/></symbol>
+<symbol id="i-details" viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="4" rx="2"/><rect x="6" y="22" width="36" height="4" rx="2"/><rect x="6" y="34" width="22" height="4" rx="2"/></symbol>
+</defs></svg>
+<header class="top"><div class="page">
+  <h1>Two new records in a coloring puzzle</h1>
+  <p class="sub" id="byline"></p>
+</div></header>
+<nav class="tabs" aria-label="Sections"><div class="page" id="tabs"></div></nav>
+<main>
+
+<section id="records">
+<div class="band g-brass first"><div class="page">
+  <h2 class="lead">What were the old records, and what are the new ones?</h2>
+  <p class="lede">Take some points. Any four are a group, red or blue. One pattern is forbidden. The most points without it is the record.</p>
+  <div class="duo" id="duo"></div>
+  <p class="note">Old records: the largest colorings found in web searches up to <span id="searched"></span>. The links lead to their sources.</p>
+</div></div>
+</section>
+
+<section id="question">
+<div class="band g-plain"><div class="page">
+  <header class="sec"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-puzzle"/></svg><div><p class="kick">The puzzle</p><h2>How many points does it take before the pattern can’t be avoided?</h2></div></header>
+  <p class="lede">Start small. Every two points are joined by a line, and every line is red or blue. The goal is to have no triangle with all three sides in one color. All lines start red, so every triangle counts. Tap a line to turn it blue, and the number drops.</p>
+  <div id="try"></div>
+  <p class="lede after">So 5 points work. With 6 points, it is proven that at least two one-color triangles remain, however the lines are colored. So in this small puzzle, <b>6 is the first number of points that can’t work.</b> Finding that number is the goal in every version of the puzzle.</p>
+</div></div>
+<div class="band g-plain"><div class="page">
+  <h3 class="big">The records use the same game with bigger pieces</h3>
+  <ol class="steps two">
+    <li><svg viewBox="0 0 120 120" class="fig" aria-hidden="true"><polygon fill="#EF4444" fill-opacity="0.28" stroke="#EF4444" stroke-width="2.5" stroke-linejoin="round" points="60.0,8.0 105.0,34.0 86.0,105.0 8.0,60.0"/><polygon fill="#3B82F6" fill-opacity="0.28" stroke="#3B82F6" stroke-width="2.5" stroke-linejoin="round" points="60.0,8.0 86.0,105.0 34.0,105.0 15.0,34.0"/><circle cx="60.0" cy="8.0" r="4" fill="#F5F2EA"/><circle cx="86.0" cy="15.0" r="2.4" fill="#5D6975"/><circle cx="105.0" cy="34.0" r="4" fill="#F5F2EA"/><circle cx="112.0" cy="60.0" r="2.4" fill="#5D6975"/><circle cx="105.0" cy="86.0" r="2.4" fill="#5D6975"/><circle cx="86.0" cy="105.0" r="4" fill="#F5F2EA"/><circle cx="60.0" cy="112.0" r="2.4" fill="#5D6975"/><circle cx="34.0" cy="105.0" r="4" fill="#F5F2EA"/><circle cx="15.0" cy="86.0" r="2.4" fill="#5D6975"/><circle cx="8.0" cy="60.0" r="4" fill="#F5F2EA"/><circle cx="15.0" cy="34.0" r="4" fill="#F5F2EA"/><circle cx="34.0" cy="15.0" r="2.4" fill="#5D6975"/></svg><div><h4>Groups of four get the colors</h4><p>Before, a color belonged to a line between two points. Now it belongs to a group of four points. Any four points are a group, so one point is in many groups. The picture shows two groups that share two points.</p></div></li>
+    <li><svg viewBox="0 0 120 120" class="fig" aria-hidden="true"><polygon fill="#EF4444" fill-opacity="0.35" stroke="#EF4444" stroke-width="1.4" stroke-linejoin="round" points="17.0,6.5 26.1,11.8 26.1,22.2 17.0,27.5"/><circle cx="17.0" cy="6.5" r="1.7" fill="#F5F2EA"/><circle cx="26.1" cy="11.8" r="1.7" fill="#F5F2EA"/><circle cx="26.1" cy="22.2" r="1.7" fill="#F5F2EA"/><circle cx="17.0" cy="27.5" r="1.7" fill="#F5F2EA"/><circle cx="7.9" cy="22.3" r="1.7" fill="#5D6975"/><circle cx="7.9" cy="11.8" r="1.7" fill="#5D6975"/><polygon fill="#EF4444" fill-opacity="0.35" stroke="#EF4444" stroke-width="1.4" stroke-linejoin="round" points="46.5,6.5 55.6,11.8 55.6,22.2 37.4,22.3"/><circle cx="46.5" cy="6.5" r="1.7" fill="#F5F2EA"/><circle cx="55.6" cy="11.8" r="1.7" fill="#F5F2EA"/><circle cx="55.6" cy="22.2" r="1.7" fill="#F5F2EA"/><circle cx="46.5" cy="27.5" r="1.7" fill="#5D6975"/><circle cx="37.4" cy="22.3" r="1.7" fill="#F5F2EA"/><circle cx="37.4" cy="11.8" r="1.7" fill="#5D6975"/><polygon fill="#EF4444" fill-opacity="0.35" stroke="#EF4444" stroke-width="1.4" stroke-linejoin="round" points="76.0,6.5 85.1,11.8 85.1,22.2 66.9,11.8"/><circle cx="76.0" cy="6.5" r="1.7" fill="#F5F2EA"/><circle cx="85.1" cy="11.8" r="1.7" fill="#F5F2EA"/><circle cx="85.1" cy="22.2" r="1.7" fill="#F5F2EA"/><circle cx="76.0" cy="27.5" r="1.7" fill="#5D6975"/><circle cx="66.9" cy="22.3" r="1.7" fill="#5D6975"/><circle cx="66.9" cy="11.8" r="1.7" fill="#F5F2EA"/><polygon fill="#EF4444" fill-opacity="0.35" stroke="#EF4444" stroke-width="1.4" stroke-linejoin="round" points="105.5,6.5 114.6,11.8 105.5,27.5 96.4,22.3"/><circle cx="105.5" cy="6.5" r="1.7" fill="#F5F2EA"/><circle cx="114.6" cy="11.8" r="1.7" fill="#F5F2EA"/><circle cx="114.6" cy="22.2" r="1.7" fill="#5D6975"/><circle cx="105.5" cy="27.5" r="1.7" fill="#F5F2EA"/><circle cx="96.4" cy="22.3" r="1.7" fill="#F5F2EA"/><circle cx="96.4" cy="11.8" r="1.7" fill="#5D6975"/><polygon fill="#EF4444" fill-opacity="0.35" stroke="#EF4444" stroke-width="1.4" stroke-linejoin="round" points="17.0,36.0 26.1,41.2 17.0,57.0 7.9,41.2"/><circle cx="17.0" cy="36.0" r="1.7" fill="#F5F2EA"/><circle cx="26.1" cy="41.2" r="1.7" fill="#F5F2EA"/><circle cx="26.1" cy="51.8" r="1.7" fill="#5D6975"/><circle cx="17.0" cy="57.0" r="1.7" fill="#F5F2EA"/><circle cx="7.9" cy="51.8" r="1.7" fill="#5D6975"/><circle cx="7.9" cy="41.2" r="1.7" fill="#F5F2EA"/><polygon fill="#EF4444" fill-opacity="0.35" stroke="#EF4444" stroke-width="1.4" stroke-linejoin="round" points="46.5,36.0 55.6,41.2 37.4,51.8 37.4,41.2"/><circle cx="46.5" cy="36.0" r="1.7" fill="#F5F2EA"/><circle cx="55.6" cy="41.2" r="1.7" fill="#F5F2EA"/><circle cx="55.6" cy="51.8" r="1.7" fill="#5D6975"/><circle cx="46.5" cy="57.0" r="1.7" fill="#5D6975"/><circle cx="37.4" cy="51.8" r="1.7" fill="#F5F2EA"/><circle cx="37.4" cy="41.2" r="1.7" fill="#F5F2EA"/><polygon fill="#EF4444" fill-opacity="0.35" stroke="#EF4444" stroke-width="1.4" stroke-linejoin="round" points="76.0,36.0 85.1,51.8 76.0,57.0 66.9,51.8"/><circle cx="76.0" cy="36.0" r="1.7" fill="#F5F2EA"/><circle cx="85.1" cy="41.2" r="1.7" fill="#5D6975"/><circle cx="85.1" cy="51.8" r="1.7" fill="#F5F2EA"/><circle cx="76.0" cy="57.0" r="1.7" fill="#F5F2EA"/><circle cx="66.9" cy="51.8" r="1.7" fill="#F5F2EA"/><circle cx="66.9" cy="41.2" r="1.7" fill="#5D6975"/><polygon fill="#EF4444" fill-opacity="0.35" stroke="#EF4444" stroke-width="1.4" stroke-linejoin="round" points="105.5,36.0 114.6,51.8 105.5,57.0 96.4,41.2"/><circle cx="105.5" cy="36.0" r="1.7" fill="#F5F2EA"/><circle cx="114.6" cy="41.2" r="1.7" fill="#5D6975"/><circle cx="114.6" cy="51.8" r="1.7" fill="#F5F2EA"/><circle cx="105.5" cy="57.0" r="1.7" fill="#F5F2EA"/><circle cx="96.4" cy="51.8" r="1.7" fill="#5D6975"/><circle cx="96.4" cy="41.2" r="1.7" fill="#F5F2EA"/><polygon fill="#EF4444" fill-opacity="0.35" stroke="#EF4444" stroke-width="1.4" stroke-linejoin="round" points="17.0,65.5 26.1,81.2 7.9,81.2 7.9,70.8"/><circle cx="17.0" cy="65.5" r="1.7" fill="#F5F2EA"/><circle cx="26.1" cy="70.8" r="1.7" fill="#5D6975"/><circle cx="26.1" cy="81.2" r="1.7" fill="#F5F2EA"/><circle cx="17.0" cy="86.5" r="1.7" fill="#5D6975"/><circle cx="7.9" cy="81.2" r="1.7" fill="#F5F2EA"/><circle cx="7.9" cy="70.8" r="1.7" fill="#F5F2EA"/><polygon fill="#EF4444" fill-opacity="0.35" stroke="#EF4444" stroke-width="1.4" stroke-linejoin="round" points="46.5,65.5 46.5,86.5 37.4,81.2 37.4,70.8"/><circle cx="46.5" cy="65.5" r="1.7" fill="#F5F2EA"/><circle cx="55.6" cy="70.8" r="1.7" fill="#5D6975"/><circle cx="55.6" cy="81.2" r="1.7" fill="#5D6975"/><circle cx="46.5" cy="86.5" r="1.7" fill="#F5F2EA"/><circle cx="37.4" cy="81.2" r="1.7" fill="#F5F2EA"/><circle cx="37.4" cy="70.8" r="1.7" fill="#F5F2EA"/><polygon fill="#EF4444" fill-opacity="0.35" stroke="#EF4444" stroke-width="1.4" stroke-linejoin="round" points="85.1,70.8 85.1,81.2 76.0,86.5 66.9,81.2"/><circle cx="76.0" cy="65.5" r="1.7" fill="#5D6975"/><circle cx="85.1" cy="70.8" r="1.7" fill="#F5F2EA"/><circle cx="85.1" cy="81.2" r="1.7" fill="#F5F2EA"/><circle cx="76.0" cy="86.5" r="1.7" fill="#F5F2EA"/><circle cx="66.9" cy="81.2" r="1.7" fill="#F5F2EA"/><circle cx="66.9" cy="70.8" r="1.7" fill="#5D6975"/><polygon fill="#EF4444" fill-opacity="0.35" stroke="#EF4444" stroke-width="1.4" stroke-linejoin="round" points="114.6,70.8 114.6,81.2 105.5,86.5 96.4,70.8"/><circle cx="105.5" cy="65.5" r="1.7" fill="#5D6975"/><circle cx="114.6" cy="70.8" r="1.7" fill="#F5F2EA"/><circle cx="114.6" cy="81.2" r="1.7" fill="#F5F2EA"/><circle cx="105.5" cy="86.5" r="1.7" fill="#F5F2EA"/><circle cx="96.4" cy="81.2" r="1.7" fill="#5D6975"/><circle cx="96.4" cy="70.8" r="1.7" fill="#F5F2EA"/><polygon fill="#EF4444" fill-opacity="0.35" stroke="#EF4444" stroke-width="1.4" stroke-linejoin="round" points="26.1,100.2 26.1,110.8 7.9,110.8 7.9,100.2"/><circle cx="17.0" cy="95.0" r="1.7" fill="#5D6975"/><circle cx="26.1" cy="100.2" r="1.7" fill="#F5F2EA"/><circle cx="26.1" cy="110.8" r="1.7" fill="#F5F2EA"/><circle cx="17.0" cy="116.0" r="1.7" fill="#5D6975"/><circle cx="7.9" cy="110.8" r="1.7" fill="#F5F2EA"/><circle cx="7.9" cy="100.2" r="1.7" fill="#F5F2EA"/><polygon fill="#EF4444" fill-opacity="0.35" stroke="#EF4444" stroke-width="1.4" stroke-linejoin="round" points="55.6,100.2 46.5,116.0 37.4,110.8 37.4,100.2"/><circle cx="46.5" cy="95.0" r="1.7" fill="#5D6975"/><circle cx="55.6" cy="100.2" r="1.7" fill="#F5F2EA"/><circle cx="55.6" cy="110.8" r="1.7" fill="#5D6975"/><circle cx="46.5" cy="116.0" r="1.7" fill="#F5F2EA"/><circle cx="37.4" cy="110.8" r="1.7" fill="#F5F2EA"/><circle cx="37.4" cy="100.2" r="1.7" fill="#F5F2EA"/><polygon fill="#EF4444" fill-opacity="0.35" stroke="#EF4444" stroke-width="1.4" stroke-linejoin="round" points="85.1,110.8 76.0,116.0 66.9,110.8 66.9,100.2"/><circle cx="76.0" cy="95.0" r="1.7" fill="#5D6975"/><circle cx="85.1" cy="100.2" r="1.7" fill="#5D6975"/><circle cx="85.1" cy="110.8" r="1.7" fill="#F5F2EA"/><circle cx="76.0" cy="116.0" r="1.7" fill="#F5F2EA"/><circle cx="66.9" cy="110.8" r="1.7" fill="#F5F2EA"/><circle cx="66.9" cy="100.2" r="1.7" fill="#F5F2EA"/></svg><div><h4>A clash is what to avoid</h4><p>Before, it was a triangle. Now it is a set of six points. Six points contain 15 groups of four, shown here one by one. If all 15 have the same color, the six points are a <b>clash</b>.</p></div></li>
+  </ol>
+  <p class="lede after">So puzzle 1 is about six points. Puzzle 2 is the same, except for what counts as a clash: five points whose groups are all red, or seven points whose groups are all blue. So red has the stricter rule there.</p>
+  <p class="lede after">Nobody knows the smallest number that can’t work in either puzzle. But every coloring without a clash shows that the number must be larger than its number of points. So the score is simple: <b>more points is better.</b></p>
+</div></div>
+<div class="band g-plain"><div class="page">
+  <h3 class="big">The names mathematicians use</h3>
+  <p class="lede">The smallest number of points that can’t work is called a Ramsey number. The rules of the puzzle go in brackets.</p>
+  <ul class="names">
+    <li><b>R(6,6;4)</b><span>Puzzle 1: six points in red or six in blue make a clash. The 4 stands for groups of four.</span></li>
+    <li><b>R(5,7;4)</b><span>Puzzle 2: five points in red or seven in blue.</span></li>
+    <li><b>R(6,6;4) ≥ 745</b><span>Since 744 points work, the smallest number that can’t is at least 745.</span></li>
+    <li><b>R(5,7;4) ≥ 889</b><span>Since 888 points work, it is at least 889.</span></li>
+  </ul>
+</div></div>
+</section>
+
+<section id="method">
+<div class="band g-teal"><div class="page">
+  <header class="sec"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-method"/></svg><div><p class="kick">The method</p><h2>What found these colorings?</h2></div></header>
+  <p class="lede">A computer program that setz calls a <b>morphoscope</b>. It starts from a coloring full of clashes and changes it part by part, up to millions of times. A run is solved when no clash is left.</p>
+  <p class="lede">setz uses the word for any tool in which many parts act on each other until a stable form appears, while a few dials steer what happens.</p>
+  <blockquote><p>It’s a bit like tuning a radio, and using it to solve a problem is akin to tuning in to the solution.</p><footer>setz</footer></blockquote>
+  <p class="lede">The dials are the settings of the program. It is run with different settings until one run reaches a coloring with 0 clashes.</p>
+  <h3 class="big">The parts: blocks of groups</h3>
+  <p class="lede">744 points have <span id="p-groups"></span> groups of four, too many to color one at a time. So the program only looks at colorings with a strong symmetry. Picture the points on a circle. When a group is moved around the circle, its copies must have the same color.</p>
+  <div class="read">
+    <figure><div class="case"><svg viewBox="0 0 120 120" class="fig" aria-hidden="true"><polygon fill="#EF4444" fill-opacity="0.28" stroke="#EF4444" stroke-width="2.5" stroke-linejoin="round" points="60.0,8.0 86.0,15.0 105.0,86.0 60.0,112.0"/><circle cx="60.0" cy="8.0" r="4" fill="#F5F2EA"/><circle cx="86.0" cy="15.0" r="4" fill="#F5F2EA"/><circle cx="105.0" cy="34.0" r="2.4" fill="#5D6975"/><circle cx="112.0" cy="60.0" r="2.4" fill="#5D6975"/><circle cx="105.0" cy="86.0" r="4" fill="#F5F2EA"/><circle cx="86.0" cy="105.0" r="2.4" fill="#5D6975"/><circle cx="60.0" cy="112.0" r="4" fill="#F5F2EA"/><circle cx="34.0" cy="105.0" r="2.4" fill="#5D6975"/><circle cx="15.0" cy="86.0" r="2.4" fill="#5D6975"/><circle cx="8.0" cy="60.0" r="2.4" fill="#5D6975"/><circle cx="15.0" cy="34.0" r="2.4" fill="#5D6975"/><circle cx="34.0" cy="15.0" r="2.4" fill="#5D6975"/></svg></div><figcaption><b>One group</b>Say it is red.</figcaption></figure>
+    <figure><div class="case"><svg viewBox="0 0 120 120" class="fig" aria-hidden="true"><polygon fill="#EF4444" fill-opacity="0.1" stroke="#EF4444" stroke-width="1.6" stroke-linejoin="round" points="112.0,60.0 105.0,86.0 34.0,105.0 8.0,60.0"/><polygon fill="#EF4444" fill-opacity="0.1" stroke="#EF4444" stroke-width="1.6" stroke-linejoin="round" points="60.0,8.0 60.0,112.0 34.0,105.0 15.0,34.0"/><polygon fill="#EF4444" fill-opacity="0.1" stroke="#EF4444" stroke-width="1.6" stroke-linejoin="round" points="86.0,15.0 112.0,60.0 8.0,60.0 15.0,34.0"/><polygon fill="#EF4444" fill-opacity="0.4" stroke="#EF4444" stroke-width="2.8" stroke-linejoin="round" points="60.0,8.0 86.0,15.0 105.0,86.0 60.0,112.0"/><circle cx="60.0" cy="8.0" r="4" fill="#F5F2EA"/><circle cx="86.0" cy="15.0" r="4" fill="#F5F2EA"/><circle cx="105.0" cy="34.0" r="2.4" fill="#5D6975"/><circle cx="112.0" cy="60.0" r="2.4" fill="#5D6975"/><circle cx="105.0" cy="86.0" r="4" fill="#F5F2EA"/><circle cx="86.0" cy="105.0" r="2.4" fill="#5D6975"/><circle cx="60.0" cy="112.0" r="4" fill="#F5F2EA"/><circle cx="34.0" cy="105.0" r="2.4" fill="#5D6975"/><circle cx="15.0" cy="86.0" r="2.4" fill="#5D6975"/><circle cx="8.0" cy="60.0" r="2.4" fill="#5D6975"/><circle cx="15.0" cy="34.0" r="2.4" fill="#5D6975"/><circle cx="34.0" cy="15.0" r="2.4" fill="#5D6975"/></svg></div><figcaption><b>Its copies</b>Moved around, they are red too.</figcaption></figure>
+    <figure><div class="case"><svg viewBox="0 0 120 120" class="fig" aria-hidden="true"><polygon fill="#EF4444" fill-opacity="0.07" stroke="#EF4444" stroke-width="1.5" stroke-linejoin="round" points="60.0,8.0 86.0,15.0 105.0,86.0 60.0,112.0"/><polygon fill="#EF4444" fill-opacity="0.07" stroke="#EF4444" stroke-width="1.5" stroke-linejoin="round" points="86.0,15.0 105.0,34.0 86.0,105.0 34.0,105.0"/><polygon fill="#EF4444" fill-opacity="0.07" stroke="#EF4444" stroke-width="1.5" stroke-linejoin="round" points="105.0,34.0 112.0,60.0 60.0,112.0 15.0,86.0"/><polygon fill="#EF4444" fill-opacity="0.07" stroke="#EF4444" stroke-width="1.5" stroke-linejoin="round" points="112.0,60.0 105.0,86.0 34.0,105.0 8.0,60.0"/><polygon fill="#EF4444" fill-opacity="0.07" stroke="#EF4444" stroke-width="1.5" stroke-linejoin="round" points="105.0,86.0 86.0,105.0 15.0,86.0 15.0,34.0"/><polygon fill="#EF4444" fill-opacity="0.07" stroke="#EF4444" stroke-width="1.5" stroke-linejoin="round" points="86.0,105.0 60.0,112.0 8.0,60.0 34.0,15.0"/><polygon fill="#EF4444" fill-opacity="0.07" stroke="#EF4444" stroke-width="1.5" stroke-linejoin="round" points="60.0,8.0 60.0,112.0 34.0,105.0 15.0,34.0"/><polygon fill="#EF4444" fill-opacity="0.07" stroke="#EF4444" stroke-width="1.5" stroke-linejoin="round" points="86.0,15.0 34.0,105.0 15.0,86.0 34.0,15.0"/><polygon fill="#EF4444" fill-opacity="0.07" stroke="#EF4444" stroke-width="1.5" stroke-linejoin="round" points="60.0,8.0 105.0,34.0 15.0,86.0 8.0,60.0"/><polygon fill="#EF4444" fill-opacity="0.07" stroke="#EF4444" stroke-width="1.5" stroke-linejoin="round" points="86.0,15.0 112.0,60.0 8.0,60.0 15.0,34.0"/><polygon fill="#EF4444" fill-opacity="0.07" stroke="#EF4444" stroke-width="1.5" stroke-linejoin="round" points="105.0,34.0 105.0,86.0 15.0,34.0 34.0,15.0"/><polygon fill="#EF4444" fill-opacity="0.07" stroke="#EF4444" stroke-width="1.5" stroke-linejoin="round" points="60.0,8.0 112.0,60.0 86.0,105.0 34.0,15.0"/><circle cx="60.0" cy="8.0" r="3.4" fill="#F5F2EA"/><circle cx="86.0" cy="15.0" r="3.4" fill="#F5F2EA"/><circle cx="105.0" cy="34.0" r="3.4" fill="#F5F2EA"/><circle cx="112.0" cy="60.0" r="3.4" fill="#F5F2EA"/><circle cx="105.0" cy="86.0" r="3.4" fill="#F5F2EA"/><circle cx="86.0" cy="105.0" r="3.4" fill="#F5F2EA"/><circle cx="60.0" cy="112.0" r="3.4" fill="#F5F2EA"/><circle cx="34.0" cy="105.0" r="3.4" fill="#F5F2EA"/><circle cx="15.0" cy="86.0" r="3.4" fill="#F5F2EA"/><circle cx="8.0" cy="60.0" r="3.4" fill="#F5F2EA"/><circle cx="15.0" cy="34.0" r="3.4" fill="#F5F2EA"/><circle cx="34.0" cy="15.0" r="3.4" fill="#F5F2EA"/></svg></div><figcaption><b>One block</b>All copies together share one color.</figcaption></figure>
+  </div>
+  <p class="lede after">Turning is only the simplest move. Other moves put the points in a new order, and together they give each group about 102 million copies. All the groups that are tied together like this form one <b>block</b>. For 744 points there are only <span id="p-blocks"></span> blocks. So instead of 12 billion choices there are <span id="p-blocks2"></span>: each block is red or blue.</p>
+  <p class="lede after">Clashes have copies too. Because of the symmetry, a clash never comes alone: all its copies are clashes as well, often hundreds of millions of them. So <b>one change can end a huge number of clashes at once.</b></p>
+  <h3 class="big">What a run does</h3>
+  <ol class="nums">
+    <li>The run starts with some blocks red and some blue. There are billions of clashes.</li>
+    <li>For each block, the program weighs the clashes that a change of its color would end against the new ones that it would start. The difference is the <b>pull</b> on that block. The block with the strongest pull changes color.</li>
+    <li>The change ends some clashes and starts others. All pulls are worked out again, the next block changes, and so on, often millions of times.</li>
+    <li>Two things keep the run from going in circles. A block that has just changed is harder to change back for a while. And a clash counts for more the longer it lasts.</li>
+  </ol>
+  <p class="lede">The dials set how strong these two effects are and how fast they wear off. The same settings always give the same run. The replays below are recordings of real runs.</p>
+  <h3 class="big">How to read the ring pictures</h3>
+  <p class="lede">The points stand on a circle. All groups at once would cover the picture, so it shows only the groups that form a rectangle, each in its color.</p>
+  <div class="read">
+    <figure><div class="case"><canvas id="t-0" role="img" aria-label="Chart of 12 points with one rectangle outlined"></canvas></div><figcaption><b>12 points</b>One group is outlined.</figcaption></figure>
+    <figure><div class="case"><canvas id="t-1" role="img" aria-label="Chart of 62 points"></canvas></div><figcaption><b>62 points</b>The rectangles overlap.</figcaption></figure>
+    <figure><div class="case"><canvas id="t-2" role="img" aria-label="Chart of 744 points"></canvas></div><figcaption><b>744 points</b>They blend into rings.</figcaption></figure>
+  </div>
+  <p class="lede after">A ring is made of rectangles of one shape, in their color. Where red and blue rings are too thin to tell apart, they look purple.</p>
+</div></div>
+</section>
+
+<section id="solve1">
+<div class="band g-plain"><div class="page">
+  <header class="sec"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bloom"/></svg><div><p class="kick">Puzzle 1, 744 points</p><h2>How did 744 points get to 0 clashes?</h2></div></header>
+  <p class="lede">On December 26, changing whole blocks had been enough to get 710 points to 0 clashes in puzzle 1. At 744 points, clashes were always left. So two more steps were added, in which some blocks are cut into smaller parts.</p>
+  <h3>The three steps, in order</h3>
+  <ol class="plan" id="plan"></ol>
+</div></div>
+<div class="band g-rose"><div class="page">
+  <header class="sec step"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-bloom"/></svg><div><p class="kick">744 points, step 1 of 3</p><h3>Change whole blocks</h3></div></header>
+  <div class="intro"><svg viewBox="0 0 88 88" class="change" id="b-change" role="img" aria-label="What one change recolors in step 1, to scale"></svg><p class="lede" id="b-lede"></p></div>
+  <p class="named" data-step="1"></p>
+  <div id="b-run"></div>
+</div></div>
+<div class="band g-slate"><div class="page">
+  <header class="sec step"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-split"/></svg><div><p class="kick">744 points, step 2 of 3</p><h3>Break some blocks into tiles</h3></div></header>
+  <p class="lede" id="s-lede"></p>
+  <p class="named" data-step="2"></p>
+  <p class="lede" id="s-more"></p>
+  <p class="note cap">All 124 blocks, one square each</p>
+  <div class="pieces"><canvas id="m-pieces" role="img" aria-label="The 124 blocks, with the ones that are broken into tiles drawn in small pieces"></canvas></div>
+  <ul class="key"><li><span class="chip broken"></span><span>Broken into tiles: <span id="s-free"></span> blocks</span></li><li><span class="chip two"></span><span>Still whole: <span id="s-whole"></span> blocks</span></li><li><span class="chip ring"></span>Outlined: the block that changed color</li></ul>
+</div></div>
+<div class="band g-teal"><div class="page">
+  <header class="sec step"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-rush"/></svg><div><p class="kick">744 points, step 3 of 3</p><h3>Change single tiles</h3></div></header>
+  <div class="intro"><svg viewBox="0 0 88 88" class="change" id="m-change" role="img" aria-label="What one change recolors in step 3, to scale"></svg><p class="lede" id="m-lede"></p></div>
+  <p class="named" data-step="3"></p>
+  <div id="m-run"></div>
+</div></div>
+<div class="band g-brass"><div class="page">
+  <header class="sec step"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-compare"/></svg><div><p class="kick">744 points, the result</p><h3>How does it look beside the earlier colorings?</h3></div></header>
+  <p class="lede">All four have 0 clashes, so all four are answers to puzzle 1. At this size they look alike. The differences are in the widths of the rings, most of all near the center.</p>
+  <div id="c-1"></div>
+</div></div>
+</section>
+
+<section id="solve2">
+<div class="band g-blue"><div class="page">
+  <header class="sec"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-more"/></svg><div><p class="kick">Puzzle 2, 888 points</p><h2>How did 888 points get to 0 clashes?</h2></div></header>
+  <p class="lede">In one step. In puzzle 2, a clash is five points in red or seven in blue. Changing whole blocks was enough here. With 888 points there turned out to be a coloring made of whole blocks. For puzzle 1, more than 12 hours of searching at sizes from 720 to 752 points didn’t find one. Whether one exists at 744 points is not known.</p>
+  <div class="intro"><svg viewBox="0 0 88 88" class="change" id="e-change" role="img" aria-label="What one change recolors, to scale"></svg><p class="lede" id="e-lede"></p></div>
+  <div id="r-888"></div>
+</div></div>
+<div class="band g-brass"><div class="page">
+  <header class="sec step"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-compare"/></svg><div><p class="kick">888 points, the result</p><h3>How does it look beside the earlier colorings?</h3></div></header>
+  <p class="lede">Red has the stricter rule, so each of these colorings has more blue in it than red.</p>
+  <div id="c-2"></div>
+</div></div>
+</section>
+
+<section id="details">
+<div class="band g-plain"><div class="page">
+  <header class="sec"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-details"/></svg><div><p class="kick">Details</p><h2>What are the exact settings, notes and sources?</h2></div></header>
+  <p class="lede">For readers who want to check or repeat the results.</p>
+  <h3 class="big">Names in the write-up</h3>
+  <p class="lede">The full write-up is the file WRITEUP.md in the project’s repository. It uses some other words for the same things.</p>
+  <div class="tablewrap"><table id="d-names"></table></div>
+  <h3 class="big">Dials for 744 points</h3>
+  <p class="lede">In the lines that the program reads, a puzzle is named after a prime number, one less than the number of points. The start number sets which blocks begin red. The words bloom, split and rush are the program’s own names for steps 1, 2 and 3. The program counts kinds of clash and not single clashes. The tables call them broken rules in step 1 and broken sets in step 3.</p>
+  <div class="data" id="d-bloom"></div>
+  <div class="data" id="d-rush"></div>
+  <h3 class="big">Dials for 888 points</h3>
+  <div class="data" id="d-888"></div>
+  <h3 class="big">Other limits that rise</h3>
+  <p class="lede">Known theorems carry the two results over to four other Ramsey numbers. The last number in the brackets is the size of a group, four or five points. 2<sup>888</sup> means 888 twos multiplied together.</p>
+  <div class="tablewrap"><table id="r-follows"></table></div>
+  <h3 class="big">How the pictures were made</h3>
+  <ul class="src how">
+    <li>The runs are recordings of the search programs. Each one ends in the answer file for its coloring.</li>
+    <li>The blocks and tiles cover every group of four. The ring pictures show only the groups that form rectangles. For the 710 points, 89 of the 119 blocks have a rectangle in them.</li>
+    <li>The 744-point coloring is its own mirror image, and step 3 keeps it that way, which halves the number of tiles.</li>
+    <li>The tries with halves in step 1 last up to 40 changes each, and their changes are not shown. The last one changed both halves of one block from red to blue. It is the block that is outlined in step 2.</li>
+    <li>Step 2 is a calculation, not a run of changes, so only its result is shown. In it, 31 of the 124 blocks count as two halves, which makes 155 parts. It breaks up 62 of those parts, and they make up the 51 blocks shown here.</li>
+    <li>The page counts every single clash in the whole coloring.</li>
+    <li>The symmetry has more moves than turning the circle. The drawings under “The parts: blocks of groups” show only the turning.</li>
+    <li>The drawings with 12 or fewer points that explain groups, clashes and blocks are examples. Everything else is drawn from data.</li>
+  </ul>
+  <h3 class="big">Sources of the earlier colorings</h3>
+  <ul class="src" id="r-sources"></ul>
+</div></div>
+<div class="band g-blue"><div class="page">
+  <header class="sec step"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-more"/></svg><div><p class="kick">Details, one more replay</p><h3>The first result past the old record: 710 points</h3></div></header>
+  <p class="lede">On December 26, 2026, this run for puzzle 1 went past the old record of 684 points. It changes whole blocks only, in one step. The 744 points followed three days later.</p>
+  <div id="r-710"></div>
+  <div class="data" id="d-710"></div>
+</div></div>
+</section>
+</main>
+<script src="data/facts.js"></script>
+<script src="data/lines.js"></script>
+<script src="data/runs.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/run.js"></script>
+<script src="js/try.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
