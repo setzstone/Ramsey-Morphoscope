@@ -4,9 +4,23 @@ Built on setz's morphoscope method. A medium of two-color parts with conflicting
 
 | Config | Result | Rules | Start | Flips to the answer |
 | --- | --- | --- | --- | --- |
-| `configs/744-points.txt` | R(6,6;4) ≥ 745 | no six points all one color | 1032531 | 301,430, then 18,176,214 flips of Rush |
+| `configs/744-points.txt` | R(6,6;4) ≥ 745 | no six points all one color | 1032531 | 301,430, then 18,176,214 flips of relaxation |
 | `configs/710-points.txt` | R(6,6;4) ≥ 711 | no six points all one color | 70014 | 5,160,270 |
 | `configs/888-points.txt` | R(5,7;4) ≥ 889 | no five points all A, no seven points all B | 68037 | 2,745,014 |
+
+## Names in the code
+
+The write-up and these notes use names closer to physics. The programs, files and configs keep the names from the time of the search, so that every replay still works.
+
+| In the code | Name here | What it does |
+| --- | --- | --- |
+| `bloom` | Symmetry breaking | Gives up half of the symmetry, so some parts come apart into two halves |
+| `split` | Partial melting | Picks the parts that come apart into small pieces and keeps the rest whole. The name is an analogy |
+| `rush` | Relaxation | Flips the pieces one at a time until no rule is broken |
+| `tire`, and `rest` in `rush.c` | Cooldown | Makes a part or piece that just flipped harder to flip for a while |
+| `pressure` | Stress | Adds weight to a rule while it is broken |
+
+In a race, the settings `no-tire`, `no-pressure` and `pressure-never-fades` leave out the cooldown, leave out the stress, and keep the stress from fading.
 
 ## Replay the results
 
@@ -48,20 +62,20 @@ The loop is one morphoscope, `recoil`. The part with the most pull on it flips a
 
 | # | Dial | 710 points | 888 points |
 | --- | --- | --- | --- |
-| 1 | tire | 1.25 | 0.8 |
-| 2 | tire half-life, in flips | 12 | 6 |
-| 3 | pressure on A rules | 0.04 | 0.015 |
-| 4 | pressure on B rules | 0.04 | 0.013 |
-| 5 | pressure half-life, in flips (0 = never fades) | 10000 | 30000 |
-| 6 | recoil: share of the opposing pull added to the tire | 0 | 1 |
+| 1 | cooldown | 1.25 | 0.8 |
+| 2 | cooldown half-life, in flips | 12 | 6 |
+| 3 | stress on A rules | 0.04 | 0.015 |
+| 4 | stress on B rules | 0.04 | 0.013 |
+| 5 | stress half-life, in flips (0 = never fades) | 10000 | 30000 |
+| 6 | recoil: share of the opposing pull added to the cooldown | 0 | 1 |
 | 7 | weight of a B rule (an A rule weighs 1) | 1 | 0.75 |
-| 8 | extra tire for a part that turns A | 0 | 0 |
+| 8 | extra cooldown for a part that turns A | 0 | 0 |
 
 The 710-point answer was found by the kind then called `strongest`. It is this same loop with the recoil dial at 0, so it is now a setting and not a kind of its own.
 
 `anneal` and `probsat` are not morphoscopes. They are two standard random searches, kept for comparison in a race.
 
-- `anneal`: simulated annealing. Dials: temperature when a cooling begins, temperature when it ends, sweeps per cooling, weight of a B rule.
+- `anneal`: simulated annealing. Dials: starting temperature, final temperature, sweeps from one to the other, weight of a B rule.
 - `probsat`: takes one broken rule at random, then flips one of its parts at random, with odds that fall with the number of rules that flip would break. Dials: a number added to that count, and the power the odds fall by. It runs with `rules 6 6` only, where every rule is listed.
 
 ## Two mediums, one loop
@@ -73,25 +87,25 @@ The 710-point answer was found by the kind then called `strongest`. It is this s
 
 The two mediums keep their sums in different precision, single for 6 6 and double for 5 7, as the two earlier versions did. With both kept, each result replays to the flip.
 
-## The 744 points: Bloom, Split, then Rush
+## The 744 points: symmetry breaking, partial melting, relaxation
 
 `configs/744-points.txt` is read by `replay.sh`, not by `morphoscope`. The programs are in `bloom-rush/`. None of them uses random numbers while it runs.
 
-- **Bloom** runs `recoil` with dials .8, 12, .04, 10000 and 1 on the puzzle with full symmetry. In `bloom 5 40 3`, the 5 says to carry the coloring over whenever 5 rules or fewer are broken, and the 40 says to run the loop for up to 40 flips on the puzzle with less symmetry. Colorings that come down to 3 broken rules or fewer are written to `near-misses.txt`.
-- **Split** picks the parts of one of those that are worth taking apart. In `split 301430 .002`, the first number is the flip at which the near miss was met. A part is set free when its share of each color settles above .002. The other parts keep one color.
-- **Rush** takes the free parts apart and flips the pieces. The numbers after `rush` are, in order:
+- **Symmetry breaking** (`bloom`) runs `recoil` with dials .8, 12, .04, 10000 and 1 on the puzzle with full symmetry. In `bloom 5 40 3`, the 5 says to carry the coloring over whenever 5 rules or fewer are broken, and the 40 says to run the loop for up to 40 flips on the puzzle with less symmetry. Colorings that come down to 3 broken rules or fewer are written to `near-misses.txt`.
+- **Partial melting** (`split`) picks the parts of one of those that are worth taking apart. In `split 301430 .002`, the first number is the flip at which the near miss was met. A part is set free when its share of each color settles above .002. The other parts keep one color.
+- **Relaxation** (`rush`) takes the free parts apart and flips the pieces. The numbers after `rush` are, in order:
 
 | Number | Meaning |
 | --- | --- |
-| 1.2 | Rest: added to the cost of a piece each time it flips |
-| 4 and 40 | The half-life of that rest: 4 times the number of broken sets, plus 40 flips |
+| 1.2 | Cooldown: added to the cost of a piece each time it flips |
+| 4 and 40 | The half-life of that cooldown: 4 times the number of broken sets, plus 40 flips |
 | 60 | How many broken sets are looked at for each flip, at most |
-| .0005 | Pressure: how much heavier one broken set gets at each flip, taken in turn |
+| .0005 | Stress: how much heavier one broken set gets at each flip, taken in turn |
 | 2000000 | The half-life of that added weight, in flips |
-| 4000000 1.3 .6 | The cycle: the rest is multiplied by a factor that falls from 1.3 to .6 over 4 million flips and then starts over |
+| 4000000 1.3 .6 | The cycle: the cooldown is multiplied by a factor that falls from 1.3 to .6 over 4 million flips and then starts over |
 | 6 | Hold: a cycle does not start over while the running average of broken sets is below 6 |
 
-To hunt at 744 points or another prime plus one, where the prime is 3 mod 4 for Rush:
+To hunt at 744 points or another prime plus one, where the prime is 3 mod 4 for `rush`:
 
     cd bloom-rush && sh build.sh
     ./build 743 pgl && ./build 743

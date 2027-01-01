@@ -169,7 +169,7 @@ Repeats are merged. When every part of a shorter rule is also in a longer one, t
 | List | Longest covering rule the code looks at | Rules in the list | With every covered rule dropped |
 | --- | --- | --- | --- |
 | 744 points | 8 parts | 457,616 | 451,133 |
-| 744 points, second puzzle in Bloom (below) | 8 parts | 906,394 | 899,256 |
+| 744 points, second puzzle in symmetry breaking (below) | 8 parts | 906,394 | 899,256 |
 | 710 points | 9 parts | 387,660 | 387,656 |
 | 888 points, sets of five | 3 parts | 6,627 | 6,627 |
 
@@ -181,28 +181,28 @@ At every step one part flips, the one with the largest pull. The pull on a part 
 
 - the total weight of the broken rules that its flip would mend,
 - minus the total weight of the rules that its flip would break,
-- minus its tire, a resistance left over from its own recent flips.
+- minus its cooldown, a resistance left over from its own recent flips. The word is used as in games and has nothing to do with temperature.
 
 The searches are different settings of the same dials. The tool in `search/` has a config for each.
 
 | Dial | 744 points | 888 points | 710 points | What it does |
 | --- | --- | --- | --- | --- |
-| Tire | 0.8 | 0.8 | 1.25 | Added to a part's resistance each time it flips |
-| Tire half-life | 12 flips | 6 flips | 12 flips | How fast that resistance fades |
-| Pressure | 0.04 | 0.015 for fives, 0.013 for sevens | 0.04 | Added to a rule's weight at every step while it is broken |
-| Pressure half-life | 10,000 flips | 30,000 flips | 10,000 flips | How fast that added weight fades |
-| Recoil | 1 | 1 | 0 | Extra tire for a part that flips against its pull, as a share of that pull |
-| Starting weight | 1 | 1 for fives, 0.75 for sevens | 1 | A rule's weight before any pressure |
+| Cooldown | 0.8 | 0.8 | 1.25 | Added to a part's resistance each time it flips |
+| Cooldown half-life | 12 flips | 6 flips | 12 flips | How fast that resistance fades |
+| Stress | 0.04 | 0.015 for fives, 0.013 for sevens | 0.04 | Added to a rule's weight at every step while it is broken |
+| Stress half-life | 10,000 flips | 30,000 flips | 10,000 flips | How fast that added weight fades |
+| Recoil | 1 | 1 | 0 | Extra cooldown for a part that flips against its pull, as a share of that pull |
+| Starting weight | 1 | 1 for fives, 0.75 for sevens | 1 | A rule's weight before any stress |
 
 A start number sets the first state, and the same start and dials always give the same run. The 888 points came after 2,745,014 flips and the 710 points after 5,160,270.
 
 ### Three more steps for 744 points
 
-At 744 points the loop alone did not solve the puzzle. What helped was removing symmetry a little at a time.
+At 744 points the loop alone did not solve the puzzle. What helped was removing symmetry a little at a time. The three steps have names borrowed from physics.
 
-1. **Bloom.** Whenever five rules or fewer are broken, the coloring is carried into a second puzzle. There only half of the maps have to keep the colors, so 31 of the 124 parts come apart into two halves and there are 155 parts. The same loop runs there for up to 40 flips. The coloring used here came down to three broken rules that way.
-2. **Split.** From here on only the maps x → sx + t have to preserve the colors, so a part can come apart into many small pieces. This step picks the parts that are worth taking apart. Each part may hold both colors at once, in any share. The shares then settle into a balance between two pulls: fewer broken sets, and more ways to spread the pieces. A part is set free if its share settles between 0.2% and 99.8%. That freed 62 of the 155 parts. The other 93 keep one color each.
-3. **Rush.** The free parts come apart into pieces, and so does every group of four that holds ∞. That makes 9,506 pieces, and the three broken rules become 560 small broken sets of six. The coloring from Bloom is its own mirror image, which means that x → −x changes none of its colors. Rush keeps it that way, so there are only half as many pieces to choose. It first lists every small set that could still break, about 7.7 million. Then pieces flip one at a time. Each flip is the one that leaves the fewest sets broken among those that mend one of the next 60 broken sets, and a set that has been broken for longer counts for a little more. A piece that has just flipped is harder to flip for a while. That resistance goes through a slow cycle: over 4 million flips it falls from 1.3 to 0.6 times its set strength, and then starts high again. A cycle does not start over while fewer than 6 sets are broken on average. After 18,176,214 flips no set was broken.
+1. **Symmetry breaking.** This step gives up half of the symmetry. The name is used as in physics. In constraint solving, the same words mean something else. Whenever five rules or fewer are broken, the coloring is carried into a second puzzle. There only half of the maps have to keep the colors, so 31 of the 124 parts come apart into two halves and there are 155 parts. The same loop runs there for up to 40 flips. The coloring used here came down to three broken rules that way.
+2. **Partial melting.** This step lets some parts come apart and keeps the rest whole. The name is an analogy, since nothing here has a temperature. From here on only the maps x → sx + t have to preserve the colors, so a part can come apart into many small pieces. To pick the parts that are worth taking apart, each part may hold both colors at once, in any share. The shares then settle into a balance between two pulls: fewer broken sets, and more ways to spread the pieces. A part is set free if its share settles between 0.2% and 99.8%. That freed 62 of the 155 parts. The other 93 keep one color each.
+3. **Relaxation.** In this step pieces flip one at a time until no rule is broken. The free parts come apart into pieces, and so does every group of four that holds ∞. That makes 9,506 pieces, and the three broken rules become 560 small broken sets of six. The coloring from the first step is its own mirror image, which means that x → −x changes none of its colors. Relaxation keeps it that way, so there are only half as many pieces to choose. It first lists every small set that could still break, about 7.7 million. Then the flips begin. Each flip is the one that leaves the fewest sets broken among those that mend one of the next 60 broken sets, and a set that has been broken for longer counts for a little more, which is stress again. A piece that has just flipped has a cooldown, as parts do in the loop. The cooldown goes through a slow cycle: over 4 million flips it falls from 1.3 to 0.6 times its set strength, and then starts high again. A cycle does not start over while fewer than 6 sets are broken on average. After 18,176,214 flips no set was broken.
 
 None of the steps uses random numbers. The three coordinates are
 
@@ -212,17 +212,17 @@ rules 5 7   puzzle 887   start 68037   recoil .8 6 .015 .013 30000 1 .75 0
 rules 6 6   puzzle 709   start 70014   recoil 1.25 12 .04 .04 10000 0 1 0
 ```
 
-The numbers after `recoil` are the dials in the order of the table, with the pressure for each color listed separately. The table leaves out the last dial, an extra tire for one color, because it is 0 in every run. The notes in `search/` explain the numbers after `bloom`, `split` and `rush`.
+The numbers after `recoil` are the dials in the order of the table, with the stress for each color listed separately. The table leaves out the last dial, an extra cooldown for one color, because it is 0 in every run. The code uses the names from the time of the search: `bloom` is symmetry breaking, `split` is partial melting and `rush` is relaxation. The notes in `search/` explain the numbers after these words and list the other old names.
 
 ### How the searches went
 
 These symmetries work for any prime plus one, so only some sizes can be tried.
 
-**R(6,6;4) at 710 points.** The search moved to a new start every two minutes on each of 4 cores. At 710 points it reached the coloring after 6.9 minutes. That start was the 13th to finish, and the 13 took 140 million flips in all. The same kind of search also solved 642, 662, 674, 678 and 684 points. It did not solve 692 points in 40 minutes on 4 cores after about two hours on one. Bloom, described above, solved 692 later the same day.
+**R(6,6;4) at 710 points.** The search moved to a new start every two minutes on each of 4 cores. At 710 points it reached the coloring after 6.9 minutes. That start was the 13th to finish, and the 13 took 140 million flips in all. The same kind of search also solved 642, 662, 674, 678 and 684 points. It did not solve 692 points in 40 minutes on 4 cores after about two hours on one. Symmetry breaking, described above, solved 692 later the same day.
 
-**R(6,6;4) at 744 points.** The loop alone and Bloom ran for more than 12 hours on 4 cores at sizes from 720 to 752 points. They brought no solve, but many near misses. An earlier step called Mend started from those. It took every part apart, and at each flip it worked out again what the flip had changed. Mend solved 728 points on December 27 and 740 points on December 28. Those colorings give 729 and 741 and are not in this record, since 744 points is larger.
+**R(6,6;4) at 744 points.** The loop alone and symmetry breaking ran for more than 12 hours on 4 cores at sizes from 720 to 752 points. They brought no solve, but many near misses. An earlier form of relaxation started from those, with no partial melting before it. It took every part apart, and at each flip it worked out again what the flip had changed. That form solved 728 points on December 27 and 740 points on December 28. Those colorings give 729 and 741 and are not in this record, since 744 points is larger.
 
-At 744 points the lowest that Mend reached was about 250 broken sets. Split and Rush were built next. Rush makes about 12,000 flips a second here, against 1,000 to 1,500 for Mend. With its first dials it leveled off near 60 broken sets. Three changes brought that down: keeping the mirror image, weaker pressure that fades more slowly together with a resistance that lasts longer, and freeing 62 parts instead of 38. Rush solved 744 points on December 29, after 26 minutes on one core. Hunting at 744 points took about seven and a half hours on 4 cores in all. About three and a half hours at 752 points did not solve that size, and neither did a short try at 745, made by adding one point to the 744.
+At 744 points the lowest that the earlier form reached was about 250 broken sets. Partial melting and the present form of relaxation were built next. The present form makes about 12,000 flips a second here, against 1,000 to 1,500 for the earlier one. With its first dials it leveled off near 60 broken sets. Three changes brought that down: keeping the mirror image, weaker stress that fades more slowly together with a cooldown that lasts longer, and freeing 62 parts instead of 38. Relaxation solved 744 points on December 29, after 26 minutes on one core. Hunting at 744 points took about seven and a half hours on 4 cores in all. About three and a half hours at 752 points did not solve that size, and neither did a short try at 745, made by adding one point to the 744.
 
 **R(5,7;4).** The loop with the dials in the table solved 864 points first, after 47 minutes on 4 cores, and then 878 points, after about four and a half hours. Those colorings give 865 and 879 and are not in this record, since 888 points is larger. At 888 points the same dials took about six hours on 4 cores, 1.7 billion flips in all. The loop did not solve 860 points in about 54 minutes on 4 cores with three sets of dials, or 882 points in under two hours on 2 cores.
 
@@ -235,19 +235,19 @@ The loop was compared with standard searches on the six-point puzzle. Eight sett
 | Setting | Solved within 1 million flips, of 32 | Solved within 4 million flips, of 32 |
 | --- | --- | --- |
 | The morphoscope, dials of the 710-point run | 18 | 31 |
-| Without the tire | 6 | 18 |
-| Pressure that never fades | 5 | 9 |
-| Without pressure | 0 | 0 |
+| Without the cooldown | 6 | 18 |
+| Stress that never fades | 5 | 9 |
+| Without stress | 0 | 0 |
 | Standard random search, probSAT type | 2 | 11 |
 | Standard random search, simulated annealing | 0 | 6 |
 
 ProbSAT takes one broken rule at random and flips one of its parts, with higher odds for flips that break few rules. Simulated annealing flips a random part and sometimes accepts a worse state. Twelve settings of the two were tried first on 16 other starts, under the same limit, and the best two of each went into the race. The table shows the better one of each. The other two solved 3 and 5 within 4 million flips. The morphoscope's dials had been tuned in earlier races too, and a more carefully tuned standard search may do better. A flip took about the same time in every setting, with about 140,000 to 220,000 flips a second on one core. Every run is listed in `search/comparison-642-points.csv`.
 
-The comparison was made at 642 points because solves there are frequent enough to count, and it does not measure the gap at 710 or 744. Bloom, Split and Rush were not part of it. No comparison of this kind was made for R(5,7;4), where solves are too rare to count in short runs.
+The comparison was made at 642 points because solves there are frequent enough to count, and it does not measure the gap at 710 or 744. Symmetry breaking, partial melting and relaxation were not part of it. No comparison of this kind was made for R(5,7;4), where solves are too rare to count in short runs.
 
 ### Related methods
 
-Adding weight to unsatisfied constraints and briefly blocking recent moves are both known ideas in search, as in Morris's breakout method [8], Frank's short-term weights for GSAT [9], and tabu search. This work does not claim them as new. Standard random search can also reach this range: Lysenstøen [4] found the 858-point coloring for R(5,7;4) with a search of the probSAT type [10], in about 2.4 million steps. Relaxing the symmetry of a near miss is not claimed as a new idea either. The balance in Split is a mean-field calculation, a standard tool in statistical physics. What this work reports is its own combination, with every force fading on its own half-life and no randomness, and the colorings it found.
+Adding weight to unsatisfied constraints and briefly blocking recent moves are both known ideas in search, as in Morris's breakout method [8], Frank's short-term weights for GSAT [9], and tabu search. This work does not claim them as new. Standard random search can also reach this range: Lysenstøen [4] found the 858-point coloring for R(5,7;4) with a search of the probSAT type [10], in about 2.4 million steps. Loosening the symmetry of a near miss is not claimed as a new idea either. The balance in partial melting is a mean-field calculation, a standard tool in statistical physics. What this work reports is its own combination, with every force fading on its own half-life and no randomness, and the colorings it found.
 
 ## Checks
 
@@ -283,7 +283,7 @@ This work has not been peer reviewed.
 | R(5,7;4) ≥ 711 | Hashimoto [1] | November 23, 2026 |
 | R(5,7;4) ≥ 401 | Lysenstøen [3] | November 18, 2026 |
 
-The bounds from 601 up, 711 and 859 included, come from colorings of a projective line, and so do the ones here. The construction is not new. Several of them, 633 and 711 included, color a group of four by its cross-ratio alone, as the 710 and 888 points here do. The coloring behind 685 is kept by half of the maps only [1], which is also the symmetry of Bloom's second puzzle. The coloring at 744 points began with cross-ratios alone, and most of that symmetry was then removed.
+The bounds from 601 up, 711 and 859 included, come from colorings of a projective line, and so do the ones here. The construction is not new. Several of them, 633 and 711 included, color a group of four by its cross-ratio alone, as the 710 and 888 points here do. The coloring behind 685 is kept by half of the maps only [1], which is also the symmetry of the second puzzle in symmetry breaking. The coloring at 744 points began with cross-ratios alone, and most of that symmetry was then removed.
 
 Web searches, including pages on arXiv and Zenodo, and a search of GitHub on December 29, 2026 found no bound above 685 for R(6,6;4) or above 859 for R(5,7;4). The newest version of Hashimoto's record, read again on December 29, was 1.2.1 of November 28, 2026. It gives 685 and 711 for these two numbers.
 
