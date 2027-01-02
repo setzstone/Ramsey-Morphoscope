@@ -320,6 +320,10 @@ The Lean proof for 710 points is adapted from Matt Van Horn's proof of R(6,6;4) 
 
 setz's other morphoscopes, and the community around them, are at [r/ScaleSpace](https://www.reddit.com/r/ScaleSpace/).
 
+## Acknowledgements
+
+setz thanks the [r/ScaleSpace](https://www.reddit.com/r/ScaleSpace/) community for financially supporting this effort.
+
 ## References
 
 1. K. Hashimoto, *Improved Constructive Lower Bounds for Small Hypergraph Ramsey Numbers*, Zenodo, version 1.1.0, November 23, 2026. [doi:10.5281/zenodo.24474219](https://doi.org/10.5281/zenodo.24474219). Version 1.2.1, November 28, 2026, has the title *Improved Constructive Lower Bounds for Small, Multicolour, and Off-Diagonal Hypergraph Ramsey Numbers*: [doi:10.5281/zenodo.24624899](https://doi.org/10.5281/zenodo.24624899)
