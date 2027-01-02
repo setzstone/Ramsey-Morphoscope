@@ -1,6 +1,6 @@
 # Two new records in a coloring puzzle: R(6,6;4) ≥ 745 and R(5,7;4) ≥ 889
 
-stone, setz · December 29, 2026
+stone, setz · December 29, 2026 · [doi:10.5281/zenodo.25886965](https://doi.org/10.5281/zenodo.25886965)
 
 Take some points. Any four of them are a group, and every group is red or blue. One pattern is forbidden: in the first puzzle, six points whose groups of four all have the same color. The most points that anyone has colored without the forbidden pattern is the record. This repository holds two new records, the proofs that they are right, and the tool that found them.
 
@@ -211,6 +211,12 @@ This page and the interactive page use everyday words. The write-up uses the nam
 | Step 3: change single tiles | Relaxation |
 
 The animations count every single clash in the whole coloring. The write-up counts kinds of clash. It also counts 31 of the 124 blocks as two halves each, so its 62 freed parts of 155 are the 51 broken blocks of 124 here.
+
+## How to cite
+
+stone, setz, *Two hypergraph Ramsey bounds found with a morphoscope: R(6,6;4) ≥ 745 and R(5,7;4) ≥ 889*, Zenodo, version 1.0.0, January 1, 2027. [doi:10.5281/zenodo.25886965](https://doi.org/10.5281/zenodo.25886965)
+
+The Zenodo record holds the write-up and a copy of this repository as it stood at version 1.0.0.
 
 ## Credit
 
